@@ -1,0 +1,49 @@
+.erp-hero{padding-top:48px;padding-bottom:66px}
+.erp-summary{max-width:430px}
+.erp-summary .eyebrow{margin-bottom:20px}
+.erp-summary>strong{font-size:clamp(23px,3vw,30px);line-height:1.2}
+.erp-summary>p{margin:14px 0 20px;color:var(--muted);font-size:13px;line-height:1.8}
+.erp-capabilities{padding-top:70px;padding-bottom:76px}
+.erp-capabilities .solution-section-heading{max-width:800px}
+.erp-capabilities .solution-benefit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.erp-capabilities .solution-benefit-grid article{min-width:0}
+.erp-demo-section{padding:76px clamp(18px,5vw,72px);background:#f5f8fe;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.erp-demo-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;max-width:1350px;margin:0 auto 20px}
+.erp-demo-heading>div{max-width:760px}
+.erp-demo-heading .eyebrow{margin-bottom:9px}
+.erp-demo-heading h2,.erp-related-section h2{margin:0;color:var(--blue-dark);font-family:var(--serif);font-size:clamp(34px,4.5vw,52px);font-weight:400;letter-spacing:-.04em;line-height:1.08}
+.erp-demo-heading p:not(.eyebrow){margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.8}
+.erp-demo-heading>.button{flex:0 0 auto;border-radius:999px}
+.erp-demo-section .demo-notice,.erp-demo-section .demo-status,.erp-demo-section .erp-frame-shell,.erp-demo-section .demo-fallback{max-width:1350px;margin-right:auto;margin-left:auto}
+.erp-frame-shell{height:max(680px,82vh);height:max(680px,82svh);min-height:680px;border-radius:12px}
+.erp-frame-shell iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.erp-frame-shell:fullscreen{height:100%;min-height:0;border-radius:0}
+.erp-frame-shell:fullscreen iframe{height:100vh;height:100dvh}
+.erp-demo-section .demo-fallback{margin-top:12px}
+.erp-related-section{padding:76px clamp(20px,7vw,100px)}
+.erp-related-section .solution-section-heading{margin-bottom:30px}
+.erp-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1080px;margin:auto}
+.erp-related-card{display:flex;min-width:0;flex-direction:column;padding:25px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f8faff 100%)}
+.erp-related-card h3{margin:23px 0 8px;color:var(--blue-dark);font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2}
+.erp-related-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.8}
+.erp-related-card .text-link{align-self:flex-start;margin-top:auto}
+.erp-contact-details{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-top:27px;color:#dce8ff;font-size:12px}
+.erp-contact-details a:hover,.erp-contact-details a:focus-visible{color:#fff;text-decoration:underline}
+@media(max-width:800px){
+    .erp-capabilities .solution-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .erp-demo-heading{align-items:flex-start;flex-direction:column}
+    .erp-frame-shell{height:max(640px,80vh);height:max(640px,80svh)}
+}
+@media(max-width:600px){
+    .erp-hero{padding-top:38px;padding-bottom:48px}
+    .erp-capabilities{padding-top:56px;padding-bottom:60px}
+    .erp-capabilities .solution-benefit-grid,.erp-related-grid{grid-template-columns:1fr}
+    .erp-demo-section{padding:58px 10px}
+    .erp-demo-heading{gap:16px}
+    .erp-demo-heading>.button{width:100%}
+    .erp-frame-shell{height:max(620px,78vh);height:max(620px,78svh);min-height:620px;border-radius:6px}
+    .erp-frame-shell .demo-fullscreen-button{top:7px;right:7px}
+    .erp-related-section{padding:58px 18px}
+    .erp-contact-details{flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.demo-spinner{animation:none}}
