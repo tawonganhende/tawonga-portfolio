@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessments | TDS Learning</title>
+  <link rel="stylesheet" href="/css/studio.css">
+  <link rel="stylesheet" href="/css/learning.css">
+  <link rel="stylesheet" href="/css/assessment.css">
+</head>
+<body class="assessment-page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tawonga Digital Solutions home">
+      <span class="brand-name">Tawonga<small>Digital Solutions</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/learning/">TDS Learning</a>
+      <a href="/learning/computer-science/">Computer Science</a>
+      <a href="/learning/computer-science/lab/">Lab</a>
+    </nav>
+    <button class="header-cta assessment-signout" id="sign-out" type="button" hidden>Sign out</button>
+  </header>
+
+  <main class="assessment-shell">
+    <section class="assessment-auth" id="auth-view">
+      <p class="eyebrow">TDS LEARNING</p>
+      <h1>Sign in to assessments</h1>
+      <p>Use your teacher or student account. Do not share assessment links or credentials.</p>
+      <form id="login-form" class="assessment-auth-form">
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="button button-primary" type="submit">Sign in</button>
+        <p id="auth-status" class="assessment-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="assessment-topbar">
+        <div>
+          <p class="eyebrow" id="role-label">ASSESSMENTS</p>
+          <h1 id="app-title">Learning dashboard</h1>
+        </div>
+        <div class="assessment-actions" id="teacher-actions" hidden>
+          <button class="button button-outline" id="import-button" type="button">Import JSON</button>
+          <button class="button button-primary" id="new-assessment-button" type="button">New assessment</button>
+        </div>
+      </div>
+
+      <p class="assessment-status" id="app-status" role="status"></p>
+
+      <div id="dashboard-view">
+        <section class="assessment-overview" id="overview"></section>
+        <section>
+          <div class="assessment-section-heading">
+            <h2 id="list-heading">Assessments</h2>
+          </div>
+          <div class="assessment-card-list" id="assessment-list"></div>
+        </section>
+      </div>
+
+      <section id="builder-view" hidden>
+        <button class="text-button" id="builder-back" type="button">← Back to dashboard</button>
+        <form id="assessment-form" class="assessment-builder">
+          <div class="builder-grid">
+            <label>Title <input name="title" required></label>
+            <label>Subject <input name="subject" value="Computer Science" required></label>
+            <label>Examination board <input name="examination_board" value="Cambridge IGCSE"></label>
+            <label>Syllabus code <input name="syllabus_code" value="0478"></label>
+            <label>Topic <input name="topic"></label>
+            <label>Subtopic <input name="subtopic"></label>
+            <label>Mode
+              <select name="mode">
+                <option value="homework">Homework</option>
+                <option value="practice">Practice</option>
+                <option value="examination">Examination practice</option>
+              </select>
+            </label>
+            <label>Suggested duration (minutes) <input name="suggested_duration_minutes" type="number" min="1"></label>
+            <label>Time limit (optional) <input name="time_limit_minutes" type="number" min="1"></label>
+          </div>
+          <label>Instructions <textarea name="instructions" rows="4"></textarea></label>
+          <label>Assessment JSON
+            <textarea name="content" id="assessment-content" rows="16" required></textarea>
+          </label>
+          <p class="assessment-help">Use a JSON object with <code>sections</code>. Each section has <code>title</code> and <code>questions</code>; each question has <code>id</code>, <code>prompt</code>, <code>type</code> and <code>marks</code>. The mark scheme is never sent to students.</p>
+          <div class="assessment-actions">
+            <button class="button button-outline" name="status" value="draft" type="submit">Save draft</button>
+            <button class="button button-primary" name="status" value="published" type="submit">Publish</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="player-view" hidden>
+        <button class="text-button" id="player-back" type="button">← Back to dashboard</button>
+        <div class="assessment-player-head">
+          <div>
+            <p class="eyebrow" id="player-topic"></p>
+            <h2 id="player-title"></h2>
+          </div>
+          <div class="save-indicator" id="save-indicator">Not saved</div>
+        </div>
+        <div id="question-list" class="question-list"></div>
+        <div class="submission-summary" id="submission-summary" hidden></div>
+        <button class="button button-primary" id="submit-assessment" type="button">Submit assessment</button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="import-dialog">
+    <form id="import-form">
+      <div class="dialog-head">
+        <h2>Import assessment JSON</h2>
+        <button type="button" class="dialog-close" id="import-close" aria-label="Close">×</button>
+      </div>
+      <label>Paste structured assessment JSON
+        <textarea name="json" rows="18" required></textarea>
+      </label>
+      <p class="assessment-help">Import validation previews the assessment before it is saved. Mark schemes can be included in the <code>markScheme</code> property and remain teacher-only.</p>
+      <button class="button button-primary" type="submit">Validate and preview</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/assessment.js"></script>
+</body>
+</html>
