@@ -1,0 +1,34 @@
+.assessment-workspace-page{display:flex;width:100%;height:100vh;height:100dvh;min-height:0;flex-direction:column;overflow:hidden;background:#fff}
+.assessment-workspace-header{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;min-height:64px;padding:8px clamp(12px,2.4vw,32px);border-bottom:1px solid var(--line);background:#fff}
+.assessment-workspace-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.assessment-workspace-mark{display:grid;width:36px;height:36px;flex:0 0 36px;place-items:center;border-radius:10px;background:var(--blue-gradient);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.assessment-workspace-name{display:flex;flex-direction:column;color:var(--blue-dark);font-family:var(--serif);font-size:14px;line-height:1}
+.assessment-workspace-name small{margin-top:5px;color:var(--blue);font-family:var(--sans);font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.assessment-workspace-title{overflow:hidden;color:var(--blue-dark);font-size:12px;font-weight:700;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.assessment-workspace-back{display:inline-flex;align-items:center;justify-self:end;gap:7px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--blue);font-size:11px;font-weight:700;white-space:nowrap}
+.assessment-workspace-back:hover,.assessment-workspace-back:focus-visible{border-color:var(--blue);background:#f4f7fc}
+.assessment-workspace{position:relative;display:flex;min-width:0;min-height:0;flex:1;background:#fff}
+.assessment-workspace-frame{position:relative;min-width:0;min-height:0;flex:1;overflow:hidden;background:#fff}
+.assessment-workspace-frame iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#fff}
+.assessment-workspace-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.assessment-workspace-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:#fff;color:#475467;text-align:center}
+.assessment-workspace-frame:not(.is-connecting):not(.has-error) .assessment-workspace-overlay{display:none}
+.assessment-workspace-overlay p{max-width:440px;margin:0;font-size:13px;line-height:1.6}
+.assessment-workspace-spinner{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:assessment-workspace-spin .8s linear infinite}
+.assessment-workspace-frame.has-error .assessment-workspace-spinner{display:none}
+.assessment-workspace-retry{min-height:38px;padding:0 16px;border:1px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.assessment-workspace-retry:hover,.assessment-workspace-retry:focus-visible{background:var(--blue);color:#fff}
+.assessment-workspace-noscript{position:fixed;z-index:5;right:12px;bottom:12px;left:12px;margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#475467;font-size:12px;text-align:center}
+@keyframes assessment-workspace-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+    .assessment-workspace-header{grid-template-columns:auto minmax(0,1fr) auto;gap:9px;min-height:56px;padding:7px 10px}
+    .assessment-workspace-mark{width:32px;height:32px;flex-basis:32px;border-radius:9px;font-size:10px}
+    .assessment-workspace-name{display:none}
+    .assessment-workspace-title{font-size:11px}
+    .assessment-workspace-back{min-height:36px;padding:0 9px;font-size:10px}
+}
+@media(max-width:360px){
+    .assessment-workspace-title{font-size:10px}
+    .assessment-workspace-back{gap:4px;padding:0 7px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.assessment-workspace-spinner{animation:none}}

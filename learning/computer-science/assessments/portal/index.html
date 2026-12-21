@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#123f8c">
+    <title>Assessment Workspace | TDS Learning</title>
+    <link rel="icon" type="image/svg+xml" href="/images/tawonga-favicon.svg">
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/assessment-workspace.css">
+</head>
+<body class="assessment-workspace-page">
+    <header class="assessment-workspace-header">
+        <a class="assessment-workspace-brand" href="/" aria-label="Tawonga Digital Solutions home">
+            <span class="assessment-workspace-mark" aria-hidden="true">TDS</span>
+            <span class="assessment-workspace-name">Tawonga<small>Digital Solutions</small></span>
+        </a>
+        <span class="assessment-workspace-title">Computer Science Assessments</span>
+        <a class="assessment-workspace-back" href="/learning/computer-science/assessments/">
+            <span aria-hidden="true">←</span><span>Back to Assessments</span>
+        </a>
+    </header>
+
+    <main class="assessment-workspace" id="assessment-workspace">
+        <p class="assessment-workspace-status" id="portal-status" role="status" aria-live="polite">
+            Connecting securely to the assessment portal.
+        </p>
+        <div class="assessment-workspace-frame is-connecting" id="portal-frame-shell" aria-busy="true">
+            <iframe
+                id="assessment-portal-frame"
+                title="TDS Computer Science assessment portal"
+                data-src="https://script.google.com/macros/s/AKfycbwXcm4HjiY_NlODLrpfM4o3BHiiMlGvS9Hg83EQsLuh2gAGFmvrno0sXWWwZ5jg_UQFDA/exec?embed=1"
+                loading="eager"
+                allow="fullscreen; camera; clipboard-read; clipboard-write"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="assessment-workspace-overlay" id="portal-overlay">
+                <span class="assessment-workspace-spinner" aria-hidden="true"></span>
+                <p id="portal-message">Connecting securely to the assessment portal…</p>
+                <button class="assessment-workspace-retry" id="portal-retry" type="button" hidden>Try again</button>
+            </div>
+        </div>
+    </main>
+
+    <noscript>
+        <p class="assessment-workspace-noscript">JavaScript is required to securely connect to the assessment portal.</p>
+    </noscript>
+    <script type="module" src="/js/assessment-workspace.js"></script>
+</body>
+</html>
