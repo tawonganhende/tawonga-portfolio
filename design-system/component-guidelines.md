@@ -17,7 +17,17 @@
 
 ### Proposed
 
-Document default, hover, pressed, keyboard-focus, disabled and loading states for each button kind. Use a visible focus ring, preserve label clarity, and avoid using color changes alone to signal state. Platform adapters should express the same state through native interaction feedback.
+**Status: web CSS/JS and Flutter theme helpers implemented in alpha; product adoption and sign-off required.**
+
+| Variant | Web | Flutter | State guidance |
+|---|---|---|---|
+| Primary | `.tds-button--primary` | `FilledButton` in `TdsTheme` | Brand fill; use for the main action only |
+| Secondary | `.tds-button--secondary` | `TdsButtonStyles.secondary` | Distinct secondary emphasis |
+| Outline | `.tds-button--outline` | `OutlinedButton` in `TdsTheme` | Alternative action |
+| Text | `.tds-button--text` | `TextButton` in `TdsTheme` | Low-emphasis action with a clear label |
+| Destructive | `.tds-button--destructive` | `TdsButtonStyles.destructive(context)` | Error color plus explicit confirmation for irreversible actions |
+
+All variants need default, hover (pointer), pressed, visible focus, disabled and loading states. The web library includes these patterns; Flutter preserves platform-native pressed/focus feedback. Disabled text uses an explicit contrast-checked semantic color rather than lowering opacity. `TdsLoadingButton` disables repeat activation and exposes loading state. Do not silently swallow callback errors; render an error message/toast and recovery action.
 
 ## Cards and panels
 
@@ -45,7 +55,9 @@ Use semantic card variants (standard, emphasized, interactive, data/metric, warn
 
 ### Proposed
 
-Standardize text, email, password, numeric, date, select, checkbox, radio and multiline controls. Specify label/hint/help/error text, focus, invalid, disabled, read-only and required states. Keep visible labels (not placeholder-only labels), associate errors accessibly, and make error text explain a correction. Choose platform-native form widgets in mobile products.
+**Status: native HTML controls/CSS and Material theme defaults implemented in alpha.** Text, search, select, date, checkbox and radio samples are in the portal. Do not replace native date pickers, keyboard types, selection or autofill with imitations.
+
+Specify default, hover, focus, invalid, disabled and read-only states. Keep a visible label (not placeholder-only), associate help and error IDs with `aria-describedby`, mark invalid controls, and state how to correct the error. Do not make required/invalid state color-only. `setFieldError` and `clearFieldError` maintain the error relationship in web.
 
 ## Loading and transitions
 
@@ -58,7 +70,7 @@ Standardize text, email, password, numeric, date, select, checkbox, radio and mu
 
 ### Proposed
 
-Use a shared indeterminate-progress pattern only when completion time is unknown; show determinate progress when it can be measured. Keep loading text/status exposed to assistive technology, prevent duplicate submissions, provide a recovery path for failed loads, and respect reduced motion.
+**Status: web spinner/skeleton/progress styles and Flutter loading button implemented; product-specific async orchestration remains application-owned.** Use indeterminate progress only when duration is unknown; show determinate progress when measurable. Announce loading, prevent duplicate submissions, provide a recovery path and respect reduced motion.
 
 ## Success, warning and error
 
@@ -71,7 +83,39 @@ Use a shared indeterminate-progress pattern only when completion time is unknown
 
 ### Proposed
 
-Define semantic `success`, `warning`, `error` and `info` foreground/container pairs after contrast testing. Pair each state with a clear label or icon, identify the affected control, and keep messages persistent long enough to act. Do not treat legacy template colors as approved TDS status colors.
+**Status: semantic foreground/container pairs and web/Flutter status presentation are implemented in alpha; semantic colors are proposed pending approval.** Pair each state with a text label/icon and action where needed. Field errors persist until corrected; important operational failures use persistent notices; routine success may use a dismissible, time-limited toast. Do not treat legacy template colors as approved TDS status colors.
+
+## Tables, search and pagination
+
+**Status: web examples implemented in alpha.** Use real `<table>`, caption, scoped headers, sortable buttons and an `aria-sort` value. Search announces the matching row count; pagination exposes current page and disables unavailable directions. Use a mobile overflow container rather than hiding essential columns. Preserve sort/filter state when practical and provide an explicit no-results state. Native data grids or Flutter table components should use equivalent accessible semantics.
+
+## Tabs and navigation
+
+**Status: web tabs implemented in alpha; product navigation remains app-owned.** Tabs expose tablist/tab/tabpanel, selected state, keyboard arrow/Home/End movement and panel visibility. Use route/navigation controls for destinations; tabs switch related content within the same context. Mobile and iOS navigation should follow platform conventions rather than copying a desktop web header.
+
+## Dialogs, confirmations and notifications
+
+**Status: web native `<dialog>`, confirmation helper, dismissible toast and persistent notice implemented; Flutter theme and semantic status banner implemented.** Dialogs require a title, sensible initial focus, Escape/cancel behavior, explicit confirmation for destructive actions, and focus restoration. Prefer native Flutter/platform dialog behavior. Toasts are for brief non-critical feedback; provide a dismiss button and do not put the only copy of important information in an auto-dismissed message. Persistent notices remain until resolved or dismissed.
+
+## Empty, error and recovery states
+
+**Status: web examples and Flutter empty/status widgets implemented in alpha.** State what happened in plain language, whether user data changed, and provide a retry/next step when safe. Never present a failed network operation as success, return mock data in product code, or hide server errors. An empty state should distinguish “no records yet” from “no search matches.”
+
+## File upload
+
+**Status: styled native file control and validation helper implemented; transfer workflow is intentionally not implemented.** Validate file type and size client-side for feedback and repeat validation server-side for security. State allowed types/limits before selection, expose selected file/removal/error state, show upload progress when measurable, and provide recovery. Do not upload files in the documentation portal.
+
+## Guided onboarding and demos
+
+**Status: optional two-step portal demonstration implemented; production product tour API is proposed.** Make tours skippable, keyboard-operable, dismissible, reversible and safe under zoom/small screens. Do not block normal controls or imply that demo data was saved to a production service.
+
+## Save and synchronization
+
+**Status: visual states and demo simulation implemented; backend synchronization remains product-specific.** Distinguish saving, saved with a timestamp, offline/pending and failed. Announce updates to assistive technology, keep retries idempotent where possible, and never announce “saved” until the server confirms persistence.
+
+## Icons
+
+**Proposed recommendation:** Material Symbols for web and Flutter UI icons; use Flutter's built-in Material icons where practical and pin the SVG/font asset release for web. The upstream icon repository is Apache-2.0; include its license text if redistributing icon assets. Verify browser and OS availability, avoid runtime CDN/font dependencies, and use Cupertino controls/icons where the iOS convention is meaningful. This is a recommendation, not an approved asset migration.
 
 ## Icons and imagery
 

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-tds-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123F8C">
+    <meta name="description" content="Tawonga Digital Solutions design system reference for web, Flutter and Google Apps Script products.">
+    <title>TDS Design System</title>
+    <link rel="icon" type="image/svg+xml" href="../images/tawonga-favicon.svg">
+    <link rel="stylesheet" href="web/tds-tokens.css">
+    <link rel="stylesheet" href="web/tds-components.css">
+    <link rel="stylesheet" href="portal.css">
+    <script src="web/tds-components.js" defer></script>
+    <script src="portal.js" defer></script>
+  </head>
+  <body>
+    <a class="portal-skip-link" href="#main">Skip to design system</a>
+    <header class="portal-header">
+      <a class="portal-brand" href="#top" aria-label="Tawonga Digital Solutions Design System home">
+        <img src="../images/tawonga-favicon.svg" width="38" height="38" alt="">
+        <span><strong>Tawonga</strong><small>Digital Solutions · Design System</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="Design system sections">
+        <a href="#tokens">Tokens</a>
+        <a href="#components">Components</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#accessibility">Accessibility</a>
+      </nav>
+      <button class="tds-button tds-button--outline portal-theme-button" type="button" data-theme-toggle>
+        Appearance: System
+      </button>
+    </header>
+
+    <main id="main" class="portal-main">
+      <section id="top" class="portal-hero">
+        <p class="portal-eyebrow">SHARED PRODUCT FOUNDATION · VERSION 0.1.0</p>
+        <div class="portal-hero-row">
+          <div>
+            <h1>TDS Design System</h1>
+            <p class="portal-lead">A framework-independent source of tokens and reusable interaction patterns for TDS products—without replacing the existing brand identity or client-owned brands.</p>
+          </div>
+          <span class="portal-status" data-maturity="alpha">Alpha · review required</span>
+        </div>
+        <div class="portal-hero-actions">
+          <a class="tds-button" href="#components">Explore components</a>
+          <a class="tds-button tds-button--outline" href="tokens.json">View production token source</a>
+          <a class="tds-button tds-button--text" href="brand-guidelines.md">Brand guidelines</a>
+        </div>
+        <p class="portal-callout" role="note"><strong>Approval boundary:</strong> The preserved blue, ink, border and surface primitives plus existing wordmark/monogram are approved. Semantic mappings, dark colors, status pairs and component scales are proposals shown for review.</p>
+      </section>
+
+      <section id="tokens" class="portal-section">
+        <div class="portal-section-heading">
+          <div><p class="portal-eyebrow">SOURCE OF TRUTH</p><h2>Tokens</h2></div>
+          <p>Primitive HEX colors are retained; semantic roles adapt by theme. The JSON source is platform-neutral. CSS and Dart values are generated from it.</p>
+        </div>
+
+        <div class="portal-subsection">
+          <div class="portal-subheading"><h3>Brand colors</h3><span class="portal-status" data-maturity="approved">Approved primitives</span></div>
+          <div class="portal-swatches">
+            <div class="portal-swatch"><span style="background:var(--tds-colors-brand-primary)"></span><strong>Primary</strong><code>#123F8C</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-brand-deep)"></span><strong>Deep blue</strong><code>#0D2F73</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-brand-accent)"></span><strong>Accent</strong><code>#2F6FD3</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-brand-pale-highlight)"></span><strong>Pale highlight</strong><code>#B7D0FF</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-text-primary)"></span><strong>Ink</strong><code>#172033</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-text-secondary)"></span><strong>Secondary text</strong><code>#667085</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-text-supporting)"></span><strong>Supporting text</strong><code>#475467</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-border-default)"></span><strong>Border</strong><code>#D9E2F2</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-surface-paper)"></span><strong>Paper</strong><code>#FFFFFF</code></div>
+            <div class="portal-swatch"><span style="background:var(--tds-colors-surface-soft)"></span><strong>Soft surface</strong><code>#EEF3FB</code></div>
+          </div>
+        </div>
+
+        <div class="portal-subsection">
+          <div class="portal-subheading"><h3>Semantic theme preview</h3><span class="portal-status" data-maturity="proposed">Proposed</span></div>
+          <div class="portal-theme-preview">
+            <article class="tds-card portal-preview-card" data-tds-theme="light">
+              <span class="portal-theme-chip">Current: light</span><h4>Surface and text</h4>
+              <p>Primary text, secondary copy and borders use semantic roles from the active theme.</p>
+              <button class="tds-button" type="button">Primary action</button>
+            </article>
+            <article class="tds-card portal-preview-card" data-tds-theme="dark">
+              <span class="portal-theme-chip">Current: dark</span><h4>Dark theme</h4>
+              <p>Dark surfaces are a separate proposed palette, not the corporate footer gradient.</p>
+              <button class="tds-button" type="button">Primary action</button>
+            </article>
+          </div>
+          <p class="portal-note">Use the appearance control in the header to preview system, light and dark modes. The system preference is the default; manual choice persists in this browser.</p>
+        </div>
+
+        <div class="portal-subsection">
+          <h3>Typography roles</h3>
+          <div class="portal-type-sample">
+            <p class="portal-display-sample">Editorial headline <em>accent</em></p>
+            <p class="portal-body-sample">Functional product interfaces use clear sans-serif body and control typography. Display serif treatment is optional and best kept to marketing, onboarding and brand-led empty states.</p>
+            <p class="portal-label-sample">LABEL / EYEBROW · 12PX · BOLD</p>
+          </div>
+          <p class="portal-note">Original source stacks: Georgia/Times for display, Arial for UI. Product roles and sizes in the production token source are proposals.</p>
+        </div>
+
+        <div class="portal-subsection portal-asset-row">
+          <div><h3>Approved existing mark</h3><p>Keep the current monogram and text-based corporate wordmark until replacement assets are approved.</p></div>
+          <a class="tds-button tds-button--outline" href="../images/tawonga-favicon.svg" download>Download T favicon SVG</a>
+        </div>
+      </section>
+
+      <section id="components" class="portal-section">
+        <div class="portal-section-heading">
+          <div><p class="portal-eyebrow">IMPLEMENTED EXAMPLES</p><h2>Component library</h2></div>
+          <div><span class="portal-status" data-maturity="alpha">Implemented · alpha</span><p class="portal-note">The examples below use framework-free HTML/CSS/JS. Product adoption still needs product-owner and accessibility review.</p></div>
+        </div>
+
+        <div class="portal-device-controls" role="group" aria-label="Preview width">
+          <span>Preview width</span>
+          <button type="button" class="tds-button tds-button--outline" data-preview="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" class="tds-button tds-button--outline" data-preview="mobile" aria-pressed="false">Mobile</button>
+        </div>
+
+        <div class="portal-preview" data-tds-preview="desktop">
+          <div class="portal-component-grid">
+            <article class="tds-card portal-demo">
+              <h3>Buttons and states</h3>
+              <div class="portal-button-stack">
+                <button class="tds-button" type="button">Primary</button>
+                <button class="tds-button tds-button--secondary" type="button">Secondary</button>
+                <button class="tds-button tds-button--outline" type="button">Outline</button>
+                <button class="tds-button tds-button--text" type="button">Text</button>
+                <button class="tds-button tds-button--destructive" type="button" data-confirm-demo>Destructive</button>
+                <button class="tds-button" type="button" disabled>Disabled</button>
+                <button class="tds-button" type="button" data-loading-demo>Try loading state</button>
+              </div>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Form controls</h3>
+              <label class="tds-field" for="portal-name">Name
+                <input class="tds-input" id="portal-name" autocomplete="name" placeholder="Enter a name">
+                <span class="tds-field-hint">Visible labels and help text remain available to assistive technology.</span>
+              </label>
+              <label class="tds-field" for="portal-role">Role
+                <select class="tds-select" id="portal-role"><option>Select a role</option><option>Administrator</option><option>Member</option></select>
+              </label>
+              <label class="tds-field" for="portal-date">Start date
+                <input class="tds-date" id="portal-date" type="date">
+              </label>
+              <label class="tds-choice"><input class="tds-checkbox" type="checkbox"> Enable notifications</label>
+              <label class="tds-choice"><input class="tds-radio" type="radio" name="portal-plan" checked> Standard plan</label>
+              <label class="tds-choice"><input class="tds-radio" type="radio" name="portal-plan"> Advanced plan</label>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Cards and metrics</h3>
+              <a class="tds-card tds-card--interactive portal-nested-card" href="#implementation">
+                <span class="portal-note">Interactive card · keyboard focusable</span>
+                <strong>SurveyPro</strong><span>Open the product integration guidance.</span>
+              </a>
+              <div class="tds-metric"><span class="portal-note">Responses this month</span><strong class="tds-metric-value">1,284</strong></div>
+            </article>
+
+            <article class="tds-card portal-demo portal-demo-wide">
+              <div class="portal-demo-heading">
+                <div><h3>Search, sorting and pagination</h3><label class="tds-field" for="table-search">Filter rows
+                  <input class="tds-search" id="table-search" type="search" placeholder="Search the table" data-table-filter="products-table">
+                </label></div>
+                <span class="portal-note" data-page-count aria-live="polite">5 rows</span>
+              </div>
+              <div class="tds-table-wrap">
+                <table class="tds-table" id="products-table" data-page-size="3">
+                  <caption class="portal-visually-hidden">Example product status records. Activate a column heading to sort.</caption>
+                  <thead><tr><th scope="col" aria-sort="none"><button type="button" data-tds-sort>Name</button></th><th scope="col" aria-sort="none"><button type="button" data-tds-sort>Product</button></th><th scope="col" aria-sort="none"><button type="button" data-tds-sort>State</button></th></tr></thead>
+                  <tbody>
+                    <tr><td>Akash</td><td>SurveyPro</td><td>Ready</td></tr>
+                    <tr><td>Beatrice</td><td>TDS Learning</td><td>Review</td></tr>
+                    <tr><td>Chipo</td><td>TDS Business</td><td>Ready</td></tr>
+                    <tr><td>David</td><td>TDS AI Core</td><td>Prototype</td></tr>
+                    <tr><td>Esme</td><td>SurveyPro</td><td>Review</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tds-pagination" aria-label="Table pagination" data-tds-pagination="products-table">
+                <button class="tds-button tds-button--outline" type="button" data-page="previous">Previous</button>
+                <span data-page-status aria-live="polite">Page 1 of 2</span>
+                <button class="tds-button tds-button--outline" type="button" data-page="next">Next</button>
+              </div>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Tabs and navigation</h3>
+              <div class="tds-tabs" role="tablist" aria-label="Product details" data-tds-tabs>
+                <button class="tds-tab" id="tab-overview" type="button" role="tab" aria-controls="panel-overview" aria-selected="true">Overview</button>
+                <button class="tds-tab" id="tab-activity" type="button" role="tab" aria-controls="panel-activity" aria-selected="false" tabindex="-1">Activity</button>
+              </div>
+              <section class="tds-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview"><p>Product overview content.</p></section>
+              <section class="tds-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden><p>Recent activity content.</p></section>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Dialogs and notifications</h3>
+              <div class="portal-button-stack">
+                <button class="tds-button tds-button--outline" type="button" data-dialog-demo>Open confirmation</button>
+                <button class="tds-button" type="button" data-toast="success">Success toast</button>
+                <button class="tds-button tds-button--outline" type="button" data-toast="error">Error toast</button>
+              </div>
+              <div class="tds-notice" data-type="warning" role="status"><strong>Persistent notice.</strong> Important instructions stay visible until the user can act.</div>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Loading and progress</h3>
+              <p><span class="tds-spinner" role="status" aria-label="Loading data"></span> <span>Loading data…</span></p>
+              <div class="tds-skeleton" aria-hidden="true"></div>
+              <label class="tds-field" for="demo-progress">Import progress
+                <progress class="tds-progress" id="demo-progress" max="100" value="65">65%</progress>
+                <span>65% complete</span>
+              </label>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Empty, error and recovery</h3>
+              <div class="tds-empty"><strong>No records yet</strong><span>Create your first record to get started.</span><button class="tds-button" type="button">Create record</button></div>
+              <div class="tds-error-state" role="alert"><strong>Could not load records.</strong><span>Your saved data was not changed.</span><button class="tds-button tds-button--outline" type="button" data-toast="info">Retry</button></div>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>Onboarding and demonstrations</h3>
+              <div class="tds-onboarding" data-onboarding>
+                <span class="portal-note" data-onboarding-step>Step 1 of 2</span>
+                <strong data-onboarding-title>Start with your workflow</strong>
+                <p data-onboarding-copy>Guided tours should be optional, keyboard-operable and dismissible.</p>
+                <button class="tds-button tds-button--outline" type="button" data-onboarding-next>Next</button>
+              </div>
+            </article>
+
+            <article class="tds-card portal-demo">
+              <h3>File upload and save state</h3>
+              <label class="tds-file-label" for="demo-file">Choose a file</label>
+              <input class="tds-file-input" id="demo-file" type="file" aria-describedby="file-status">
+              <p class="portal-note" id="file-status" aria-live="polite">No file selected. This demo only previews a local file name; it does not upload it.</p>
+              <p class="tds-save-state" id="demo-save-state" data-state="saved" role="status" aria-live="polite">Saved just now</p>
+              <button class="tds-button tds-button--outline" type="button" data-save-demo>Simulate save</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="implementation" class="portal-section">
+        <div class="portal-section-heading">
+          <div><p class="portal-eyebrow">PLATFORM ADAPTERS</p><h2>Implementation</h2></div>
+          <p>Core browser styles do not depend on React. Framework-specific products consume the same generated semantic tokens.</p>
+        </div>
+        <div class="portal-implementation-grid">
+          <article class="tds-card portal-demo">
+            <h3>Web · vanilla HTML/CSS/JS</h3>
+            <pre><code>&lt;link rel="stylesheet" href="/design-system/web/tds-tokens.css"&gt;
+&lt;link rel="stylesheet" href="/design-system/web/tds-components.css"&gt;
+&lt;script src="/design-system/web/tds-components.js" defer&gt;&lt;/script&gt;
+
+&lt;button class="tds-button tds-button--primary"&gt;Save&lt;/button&gt;
+&lt;button class="tds-button tds-button--outline"&gt;Cancel&lt;/button&gt;</code></pre>
+            <button class="tds-button tds-button--outline" type="button" data-copy-code>Copy snippet</button>
+            <p class="portal-note">Works in existing HTML/CSS/JS and Apps Script HTML Service; React may wrap it but is not required.</p>
+          </article>
+          <article class="tds-card portal-demo">
+            <h3>Flutter · Material 3</h3>
+            <pre><code>MaterialApp(
+  theme: TdsTheme.light,
+  darkTheme: TdsTheme.dark,
+  themeMode: ThemeMode.system,
+  home: const ProductHome(),
+);</code></pre>
+            <p class="portal-note">Local package: <code>design-system/flutter</code>. No third-party Flutter dependencies. Product screens keep native safe areas, route transitions, keyboard and platform back behavior.</p>
+          </article>
+          <article class="tds-card portal-demo">
+            <h3>Google Apps Script · asynchronous bridge</h3>
+            <pre><code>const button = document.querySelector('#save');
+TDSDesignSystem.setButtonLoading(button, true, 'Saving…');
+try {
+  const result = await TDSDesignSystem.runAppsScript('saveRecord', payload);
+  TDSDesignSystem.toast('Saved', { type: 'success' });
+} catch (error) {
+  TDSDesignSystem.toast(error.message, { type: 'error' });
+} finally {
+  TDSDesignSystem.setButtonLoading(button, false);
+}</code></pre>
+            <p class="portal-note">Copy the pinned assets into HTML Service include files. Server authorization and validation remain application responsibilities.</p>
+          </article>
+        </div>
+        <p class="portal-callout"><strong>Generation:</strong> Run <code>tools/generate-design-tokens.ps1</code> after changing <code>tokens.json</code>; <code>tools/test-design-system.ps1</code> checks source values, contrast pairs and generated-file consistency.</p>
+      </section>
+
+      <section id="accessibility" class="portal-section">
+        <div class="portal-section-heading">
+          <div><p class="portal-eyebrow">REQUIRED BEFORE PRODUCT RELEASE</p><h2>Accessibility and QA</h2></div>
+          <span class="portal-status" data-maturity="proposed">Checks in progress</span>
+        </div>
+        <ul class="portal-checklist">
+          <li>Maintain at least 4.5:1 contrast for normal text; token automation checks body text and semantic status-container pairs.</li>
+          <li>Keep a visible keyboard focus indicator, logical tab order, semantic labels, table headers, dialog focus management and announced async status.</li>
+          <li>Use text or icon in addition to color for success, warning, error, selected and disabled states.</li>
+          <li>Respect reduced motion, browser zoom, text scaling, native keyboard behavior and touch target size.</li>
+          <li>Manually test dark/light surfaces, status states, disabled controls, tables, charts and embedded Apps Script UI.</li>
+        </ul>
+        <p class="portal-callout"><strong>Automated report:</strong> Token structure, retained brand colors, required light/dark roles, selected WCAG contrast pairs and generated outputs pass the repository PowerShell checks. Focused Flutter tests and a browser interaction smoke test also pass. Automated axe/WCAG scanning and manual screen-reader, keyboard, native-platform and full responsive visual reviews remain required before a stable release.</p>
+        <div class="portal-section-heading portal-history-heading">
+          <div><p class="portal-eyebrow">CHANGE CONTROL</p><h2>Version history</h2></div>
+          <a class="tds-button tds-button--outline" href="README.md">Developer and approval rules</a>
+        </div>
+        <div class="tds-table-wrap">
+          <table class="tds-table"><caption class="portal-visually-hidden">TDS Design System release history</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col">Maturity</th><th scope="col">Notes</th></tr></thead>
+            <tbody><tr><td>0.1.0</td><td>Alpha / proposed semantics</td><td>Tokens, generated web/Flutter adapters, components, GAS example and portal. No production app migration.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="portal-section portal-reference-links" aria-labelledby="reference-title">
+        <h2 id="reference-title">Reference documents</h2>
+        <a href="brand-guidelines.md">Brand guidelines</a>
+        <a href="component-guidelines.md">Component guidelines</a>
+        <a href="asset-inventory.md">Asset inventory</a>
+        <a href="flutter-theme-specification.md">Flutter specification</a>
+        <a href="../docs/design-system-migration.md">Migration plan</a>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <span>Tawonga Digital Solutions · Design System 0.1.0</span>
+      <span>Client-owned websites keep their own brand identity.</span>
+    </footer>
+  </body>
+</html>

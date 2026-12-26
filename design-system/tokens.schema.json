@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tawonganhende.tech/design-system/tokens.schema.json",
+  "title": "TDS Design Tokens",
+  "description": "Platform-independent TDS token tree. Leaf values are unitless numbers, HEX colors, strings or booleans; generators assign platform units.",
+  "type": "object",
+  "required": [
+    "name",
+    "format",
+    "formatVersion",
+    "version",
+    "approval",
+    "colors",
+    "themes",
+    "typography",
+    "spacing",
+    "shape",
+    "elevation",
+    "motion",
+    "layout",
+    "interaction",
+    "components"
+  ],
+  "properties": {
+    "format": {
+      "const": "tds.design-tokens"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "approval": {
+      "type": "object",
+      "required": ["approved", "proposed", "note"],
+      "properties": {
+        "approved": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "proposed": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "required": ["brand", "text", "surface", "border", "status", "chart"]
+    },
+    "themes": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/theme"
+        },
+        "dark": {
+          "$ref": "#/$defs/theme"
+        }
+      }
+    },
+    "spacing": {
+      "type": "object"
+    },
+    "shape": {
+      "type": "object"
+    },
+    "elevation": {
+      "type": "object"
+    },
+    "motion": {
+      "type": "object"
+    },
+    "layout": {
+      "type": "object"
+    },
+    "interaction": {
+      "type": "object"
+    },
+    "components": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "theme": {
+      "type": "object",
+      "required": ["color"],
+      "properties": {
+        "color": {
+          "type": "object",
+          "required": [
+            "background",
+            "surface",
+            "primary",
+            "onPrimary",
+            "text",
+            "textSecondary",
+            "border",
+            "success",
+            "successContainer",
+            "warning",
+            "warningContainer",
+            "error",
+            "errorContainer",
+            "info",
+            "infoContainer"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        }
+      }
+    }
+  }
+}

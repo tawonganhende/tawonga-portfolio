@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?!= include('TdsTokensCss') ?>
+    <?!= include('TdsComponentsCss') ?>
+  </head>
+  <body>
+    <main class="tds-card" style="max-width: 42rem; margin: 3rem auto;">
+      <p class="tds-field-hint">Reference only; not connected to a production application.</p>
+      <h1>TDS Apps Script reference</h1>
+      <button class="tds-button" id="refresh-status" type="button">Check server status</button>
+      <p class="tds-save-state" id="server-status" role="status" aria-live="polite">
+        Ready.
+      </p>
+    </main>
+    <?!= include('TdsComponentsJs') ?>
+    <script>
+      document.getElementById('refresh-status').addEventListener('click', async function () {
+        var button = this;
+        var status = document.getElementById('server-status');
+        TDSDesignSystem.setButtonLoading(button, true, 'Checking…');
+        status.dataset.state = 'saving';
+        status.textContent = 'Contacting the server…';
+        try {
+          var response = await TDSDesignSystem.runAppsScript('getReferenceStatus');
+          status.dataset.state = 'saved';
+          status.textContent = response.message + ' ' + response.updatedAt;
+        } catch (error) {
+          status.dataset.state = 'error';
+          status.textContent = 'Could not check server status. Please retry.';
+          TDSDesignSystem.toast(error.message || 'The server request failed.', { type: 'error' });
+        } finally {
+          TDSDesignSystem.setButtonLoading(button, false);
+        }
+      });
+    </script>
+  </body>
+</html>
