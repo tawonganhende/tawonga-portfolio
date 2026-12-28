@@ -1,4 +1,4 @@
-/* TDS Web Components 0.1.0. Framework-free helpers for HTML, JS and Apps Script. */
+/* TDS Web Components 0.2.0 candidate. Framework-free helpers for HTML, JS and Apps Script. */
 (function (global) {
   "use strict";
 

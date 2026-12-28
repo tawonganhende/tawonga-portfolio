@@ -23,6 +23,17 @@ function Get-ContrastRatio([string]$Foreground, [string]$Background) {
     return ($a + 0.05) / ($b + 0.05)
 }
 
+function Assert-Contrast([string]$Theme, [string]$Role, [string]$Foreground, [string]$Background, [double]$Minimum) {
+    if ([string]$Foreground -notmatch '^#[0-9A-Fa-f]{6}$' -or [string]$Background -notmatch '^#[0-9A-Fa-f]{6}$') {
+        throw "$Theme $Role contains an invalid HEX color"
+    }
+    $ratio = Get-ContrastRatio $Foreground $Background
+    if ($ratio -lt $Minimum) {
+        throw "$Theme $Role fails $Minimum`:1 contrast ($([Math]::Round($ratio, 2)):1; $Foreground on $Background)"
+    }
+    Write-Output ("{0} {1}: {2}:1 ({3} on {4})" -f $Theme, $Role, [Math]::Round($ratio, 2), $Foreground, $Background)
+}
+
 $requiredBrandColors = @{
     primary = '#123F8C'
     deep = '#0D2F73'
@@ -32,13 +43,18 @@ $requiredBrandColors = @{
 foreach ($name in $requiredBrandColors.Keys) {
     Assert-Equal $tokens.colors.brand.$name $requiredBrandColors[$name] "Brand color $name changed"
 }
-Assert-Equal $tokens.version '0.1.0' 'Production token version changed unexpectedly'
+Assert-Equal $tokens.version '0.2.0' 'Implementation candidate token version changed unexpectedly'
 Assert-Equal $tokens.approval.approved.Count 12 'Approval metadata is incomplete'
+Assert-Equal $tokens.interaction.targetMinimum 48 'Minimum touch target must remain 48 logical pixels'
+Assert-Equal $tokens.colors.status.success.darkContainer $tokens.themes.dark.color.successContainer 'Dark success container is inconsistent'
+Assert-Equal $tokens.colors.status.warning.darkContainer $tokens.themes.dark.color.warningContainer 'Dark warning container is inconsistent'
+Assert-Equal $tokens.colors.status.error.darkContainer $tokens.themes.dark.color.errorContainer 'Dark error container is inconsistent'
+Assert-Equal $tokens.colors.status.info.darkContainer $tokens.themes.dark.color.infoContainer 'Dark info container is inconsistent'
 
 $requiredThemes = @('light', 'dark')
 foreach ($themeName in $requiredThemes) {
     $theme = $tokens.themes.$themeName.color
-    foreach ($role in @('background', 'surface', 'primary', 'onPrimary', 'text', 'textSecondary', 'border', 'controlBorder', 'disabledText', 'disabledSurface', 'success', 'onSuccess', 'successContainer', 'onSuccessContainer', 'warning', 'onWarning', 'warningContainer', 'onWarningContainer', 'error', 'onError', 'errorContainer', 'onErrorContainer', 'info', 'onInfo', 'infoContainer', 'onInfoContainer')) {
+    foreach ($role in @('background', 'surface', 'primary', 'onPrimary', 'text', 'textSecondary', 'border', 'controlBorder', 'disabledText', 'disabledSurface', 'success', 'onSuccess', 'successContainer', 'onSuccessContainer', 'warning', 'onWarning', 'warningContainer', 'onWarningContainer', 'error', 'onError', 'errorContainer', 'onErrorContainer', 'info', 'onInfo', 'infoContainer', 'onInfoContainer', 'navigationBackground', 'navigationIndicator', 'navigationSelectedForeground', 'navigationUnselectedForeground', 'metricCanvas', 'metricSurface', 'metricBorder', 'chartBackground')) {
         if (-not $theme.$role) { throw "Missing $themeName theme color role: $role" }
         if ([string]$theme.$role -notmatch '^#[0-9A-Fa-f]{6}$') { throw "Invalid HEX value at themes.$themeName.color.$role" }
     }
@@ -65,17 +81,24 @@ foreach ($themeName in $requiredThemes) {
         @('onErrorContainer', 'errorContainer'),
         @('onInfoContainer', 'infoContainer')
     )) {
-        $ratio = Get-ContrastRatio $theme.($pair[0]) $theme.($pair[1])
-        if ($ratio -lt 4.5) {
-            throw "$themeName contrast fails 4.5:1 for $($pair[0]) on $($pair[1]) ($([Math]::Round($ratio, 2)):1)"
-        }
+        Assert-Contrast $themeName "$($pair[0]) on $($pair[1])" $theme.($pair[0]) $theme.($pair[1]) 4.5
     }
-    if ((Get-ContrastRatio $theme.controlBorder $theme.surface) -lt 3) {
-        throw "$themeName control border is below 3:1 against its surface"
-    }
-    foreach ($series in 1..5) {
-        if ((Get-ContrastRatio $theme.("chartSeries$series") $theme.background) -lt 3) {
-            throw "$themeName chart series $series is below 3:1 against the chart surface"
+    Assert-Contrast $themeName 'control border' $theme.controlBorder $theme.surface 3
+    Assert-Contrast $themeName 'selected navigation icon on indicator' $theme.navigationSelectedForeground $theme.navigationIndicator 3
+    Assert-Contrast $themeName 'selected navigation label on bar background' $theme.navigationSelectedForeground $theme.navigationBackground 4.5
+    Assert-Contrast $themeName 'unselected navigation icon and label' $theme.navigationUnselectedForeground $theme.navigationBackground 4.5
+    Assert-Contrast $themeName 'metric value' $theme.text $theme.metricSurface 4.5
+    Assert-Contrast $themeName 'metric label on card' $theme.textSecondary $theme.metricSurface 4.5
+    Assert-Contrast $themeName 'metric label on canvas' $theme.textSecondary $theme.metricCanvas 4.5
+    Assert-Contrast $themeName 'chart labels' $theme.text $theme.chartBackground 4.5
+    Assert-Contrast $themeName 'chart axis labels' $theme.textSecondary $theme.chartBackground 4.5
+    $singleSeries = $tokens.colors.chart.singleSeries.$themeName
+    Assert-Contrast $themeName 'single-series mark' $singleSeries $theme.chartBackground 3
+    foreach ($paletteName in @('categorical', 'sequential')) {
+        $palette = $tokens.colors.chart.$paletteName.$themeName
+        if ($palette.Count -ne 5) { throw "$themeName $paletteName chart palette must contain five colors" }
+        for ($index = 0; $index -lt $palette.Count; $index++) {
+            Assert-Contrast $themeName "$paletteName chart mark $($index + 1)" $palette[$index] $theme.chartBackground 3
         }
     }
 }

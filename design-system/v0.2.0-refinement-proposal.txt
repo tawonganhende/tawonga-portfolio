@@ -1,0 +1,246 @@
+TDS DESIGN SYSTEM - V0.2.0 VISUAL REFINEMENT PROPOSAL
+Status: APPROVED FOR IMPLEMENTATION - V0.2.0 CANDIDATE; RELEASE APPROVAL PENDING
+
+Scope
+-----
+This document proposes refinements to the TDS Design System after visual
+review of v0.1.0 in a separate application on a Samsung Android tablet.
+The refinements were approved for implementation after this proposal was
+written. Central design-system implementation is now underway; no production
+website, consuming application, published release, or tag is authorized.
+
+Preserve the approved TDS brand primitives:
+  Primary       #123F8C
+  Deep blue     #0D2F73
+  Accent        #2F6FD3
+  Pale highlight #B7D0FF
+  Ink           #172033
+  Secondary text #667085
+  Supporting text #475467
+  Border        #D9E2F2
+  Paper         #FFFFFF
+  Soft surface  #EEF3FB
+
+PROPOSED REFINEMENTS
+--------------------
+
+1. NavigationBar and NavigationRail contrast
+
+Add shared semantic roles to both themes:
+  navigationBackground
+  navigationIndicator
+  navigationSelectedForeground
+  navigationUnselectedForeground
+
+Light theme:
+  Background:          #FFFFFF
+  Indicator:           #EEF3FB
+  Selected foreground: #0D2F73
+  Unselected:          #667085
+
+Dark theme:
+  Background:          #101828
+  Indicator:           #1849A9
+  Selected foreground: #EAF2FF
+  Unselected:          #D0D5DD
+
+Configure selected and unselected icon/label styles explicitly and
+consistently for NavigationBar and NavigationRail.
+
+Candidate contrast ratios:
+  Light selected #0D2F73 on #EEF3FB: 11.28:1
+  Dark selected #EAF2FF on #1849A9: 7.27:1
+  Light unselected #667085 on #FFFFFF: 4.97:1
+  Dark unselected #D0D5DD on #101828: 12.04:1
+
+2. Typography roles
+
+Keep corporate editorial roles unchanged:
+  displayLarge, headlineLarge, headlineMedium: serif/editorial
+
+Add explicit functional application roles:
+  applicationPageTitle:    24, weight 700, line height 1.25
+  applicationSectionTitle: 20, weight 700, line height 1.30
+  applicationCardTitle:    16, weight 700, line height 1.35
+  metricValue:             32, weight 700, line height 1.15
+  metricLabel:             14, weight 400, line height 1.40
+
+Use sans-serif roles for navigation, forms, data, and product workflows.
+Keep the display serif for editorial/brand-led contexts. Flutter should use
+platform system font fallback where appropriate; test serif fallback on
+Samsung Android rather than assuming Georgia is installed.
+
+3. Dashboard metric cards
+
+Add metric-specific component tokens:
+  padding: 20
+  radius: 14
+  elevation: 0
+  grid gap: 16
+  minimum width: 208
+  maximum columns: 4
+
+Use separated surfaces:
+  Light canvas/card: #F8FAFF / #FFFFFF
+  Dark canvas/card:  #101828 / #1D2939
+
+Candidate subtle borders:
+  Light: #E4E7EC
+  Dark:  #344054
+
+Borders are decorative separators, not the sole means of communicating
+meaning or interaction. Values use primary text; labels use secondary text.
+Use success/error colors for trends only when the data genuinely conveys
+that semantic state.
+
+4. Responsive dashboard grid
+
+Use content width rather than a fixed device breakpoint. Display up to four
+metric cards when available grid content width is at least 880 pixels, with
+a 16-pixel gap and 208-pixel minimum card width. Reflow to fewer columns as
+the available width narrows.
+
+5. Strict semantic color use
+
+Neutral supporting information uses neutral text and surface roles, not
+success green. Keep success, warning, and error colors for actual status
+meaning. Avoid adding a new public TdsStatusKind enum case in this release;
+adding a case may break consumer exhaustive switches.
+
+6. Dark notification containers
+
+Retain current status foregrounds and propose less saturated dark
+containers:
+  Success: #6CE9A6 on #17362E = 8.63:1
+  Warning: #FEC84B on #3D3425 = 7.91:1
+  Error:   #FDA29B on #3A2B30 = 6.90:1
+  Info:    #84CAFF on #213344 = 7.32:1
+
+7. Charts
+
+Keep categorical series colors distinct from semantic status colors.
+Candidate categorical palettes:
+  Light: #175CD3, #6938EF, #027A7E, #B54708, #7A5AF8
+  Dark:  #84CAFF, #D6BBFB, #5FE9D0, #FDB022, #BDB4FE
+
+Candidate chart-mark contrast is at least 3:1 against the appropriate
+chart surface. Chart labels and values use text colors meeting 4.5:1.
+Charts should include visible values, units, a text description, and
+distinctions beyond color (such as shape, line style, labels, or patterns).
+
+The current token source duplicates chart values between colors.chart arrays
+and theme chartSeries roles. Consolidate to a canonical source and generate
+the adapters from it; retain generated public aliases where practical.
+
+8. Spacing, touch targets, and safe areas
+
+Retain existing page gutters of 16, 24, and 40; retain card padding 20
+and radius 14. Standardize the metric grid gap at 16.
+
+Propose increasing interaction.targetMinimum from 44 to 48 logical pixels.
+This is a visible hit-area change that can affect compact layouts and must
+be documented as an intentional v0.2.0 change.
+
+Use Flutter's safe-area-aware navigation and dynamic system view padding
+for scrollable content. Do not encode device gesture insets as fixed token
+values. Verify that the last scroll item remains reachable above bottom
+navigation and the Android system gesture area.
+
+AFFECTED FILES IF APPROVED
+--------------------------
+
+Token source and generated adapters:
+  design-system/tokens.json
+  tools/generate-design-tokens.ps1
+  design-system/web/tds-tokens.css (generated)
+  design-system/flutter/lib/src/tds_tokens.g.dart (generated)
+  tools/test-design-system.ps1
+
+Flutter:
+  design-system/flutter/lib/src/tds_theme.dart
+  design-system/flutter/test/tds_theme_test.dart
+  design-system/flutter/pubspec.yaml
+
+Web and Apps Script integration:
+  design-system/web/tds-components.css
+  design-system/web/package.json
+  design-system/gas/README.md (shared web asset guidance)
+
+Documentation and portal:
+  design-system/component-guidelines.md
+  design-system/flutter-theme-specification.md
+  design-system/README.md
+  design-system/index.html
+  design-system/portal.css
+  design-system/portal.js (only if interactive examples need behavior)
+  design-system/CONSUMING.md
+
+Version fields would move to 0.2.0 only after approval and implementation.
+
+BACKWARD COMPATIBILITY AND BREAKING CHANGES
+-------------------------------------------
+
+Keep existing public theme APIs and add navigation/metric support
+additively where practical. Preserve established corporate colors and
+existing wordmark/monogram.
+
+The 44-to-48 minimum target change, changed dark notification backgrounds,
+and revised chart palette are intentional visual changes. They may affect
+compact layouts and charts in consuming applications. Document these
+changes in release notes. Do not remove existing public token aliases
+without a deprecation period or migration guidance.
+
+MATERIAL DEPRECATION INVESTIGATION
+----------------------------------
+
+The design-system Flutter package declares Flutter >=3.38.0. The workspace
+analyzer reported no diagnostics for its Flutter folder.
+
+The current package already uses CardThemeData, DialogThemeData,
+TabBarThemeData, InputDecorationThemeData, and WidgetStateProperty.
+Flutter's Material theme migration documentation says the Card/Dialog/Tab
+theme data migration became stable in Flutter 3.32:
+https://docs.flutter.dev/release/breaking-changes/material-theme-system-updates
+
+Flutter's NavigationBarThemeData supports selected-state icon theming:
+https://api.flutter.dev/flutter/material/NavigationBarThemeData/iconTheme.html
+
+NavigationRailThemeData supports selected and unselected icon themes:
+https://api.flutter.dev/flutter/material/NavigationRailThemeData-class.html
+
+NavigationBar's bottom-view-padding behavior for edge-to-edge and keyboard
+insets is documented here:
+https://api.flutter.dev/flutter/material/NavigationBar/maintainBottomViewPadding.html
+
+The exact warning from the consuming application was not provided, and that
+application's installed Flutter SDK is not available in this repository.
+The common Color.withOpacity deprecation recommends Color.withValues; this
+design-system Flutter package contains no withOpacity calls:
+https://api.flutter.dev/flutter/dart-ui/Color/withOpacity.html
+
+Before changing an API in response to the reported warning, obtain the exact
+diagnostic and the consuming application's `flutter --version` output.
+Do not migrate to an incompatible library without approval.
+
+VALIDATION REQUIRED AFTER APPROVAL
+----------------------------------
+
+- Run token schema, generated-output, and contrast tests.
+- Add Flutter tests for NavigationBar and NavigationRail states in both
+  themes, metric styling, responsive column thresholds, semantics, enlarged
+  text, keyboard focus, and bottom safe-area/scroll access.
+- Verify normal text at 4.5:1 and non-text/chart marks at 3:1.
+- Verify screen-reader semantics and keyboard navigation.
+- Verify 48-logical-pixel touch targets.
+- Test portrait and landscape, including enlarged system text.
+- Verify Android typography fallback on the Samsung device.
+- Check web and Apps Script examples use the generated shared tokens/assets.
+- Keep production websites and consuming apps unchanged unless separately
+  authorized for migration.
+
+APPROVAL BOUNDARY
+-----------------
+
+Implementation was explicitly authorized. Keep the token values and APIs
+marked as proposed until final release approval. Do not publish or tag v0.2.0,
+modify production websites, or migrate consuming applications.

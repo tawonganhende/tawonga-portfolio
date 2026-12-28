@@ -21,29 +21,51 @@ abstract final class TdsPrimitiveColors {
   static const Color statusSuccessLightForeground = Color(0xFF067647);
   static const Color statusSuccessLightContainer = Color(0xFFECFDF3);
   static const Color statusSuccessDarkForeground = Color(0xFF6CE9A6);
-  static const Color statusSuccessDarkContainer = Color(0xFF054F31);
+  static const Color statusSuccessDarkContainer = Color(0xFF17362E);
   static const Color statusWarningLightForeground = Color(0xFF93370D);
   static const Color statusWarningLightContainer = Color(0xFFFFFAEB);
   static const Color statusWarningDarkForeground = Color(0xFFFEC84B);
-  static const Color statusWarningDarkContainer = Color(0xFF7A2E0E);
+  static const Color statusWarningDarkContainer = Color(0xFF3D3425);
   static const Color statusErrorLightForeground = Color(0xFFB42318);
   static const Color statusErrorLightContainer = Color(0xFFFEF3F2);
   static const Color statusErrorDarkForeground = Color(0xFFFDA29B);
-  static const Color statusErrorDarkContainer = Color(0xFF7A271A);
+  static const Color statusErrorDarkContainer = Color(0xFF3A2B30);
   static const Color statusInfoLightForeground = Color(0xFF175CD3);
   static const Color statusInfoLightContainer = Color(0xFFEFF8FF);
   static const Color statusInfoDarkForeground = Color(0xFF84CAFF);
-  static const Color statusInfoDarkContainer = Color(0xFF1849A9);
-  static const Color chartLightSeries0 = Color(0xFF175CD3);
-  static const Color chartLightSeries1 = Color(0xFF6938EF);
-  static const Color chartLightSeries2 = Color(0xFFB42318);
-  static const Color chartLightSeries3 = Color(0xFF067647);
-  static const Color chartLightSeries4 = Color(0xFFB54708);
-  static const Color chartDarkSeries0 = Color(0xFF84CAFF);
-  static const Color chartDarkSeries1 = Color(0xFFD6BBFB);
-  static const Color chartDarkSeries2 = Color(0xFFFDA29B);
-  static const Color chartDarkSeries3 = Color(0xFF6CE9A6);
-  static const Color chartDarkSeries4 = Color(0xFFFEC84B);
+  static const Color statusInfoDarkContainer = Color(0xFF213344);
+  static const Color chartSingleSeriesLight = Color(0xFF123F8C);
+  static const Color chartSingleSeriesDark = Color(0xFF8FB7F7);
+  static const Color chartCategoricalLight0 = Color(0xFF175CD3);
+  static const Color chartCategoricalLight1 = Color(0xFF6938EF);
+  static const Color chartCategoricalLight2 = Color(0xFF027A7E);
+  static const Color chartCategoricalLight3 = Color(0xFFB54708);
+  static const Color chartCategoricalLight4 = Color(0xFF7A5AF8);
+  static const Color chartCategoricalDark0 = Color(0xFF84CAFF);
+  static const Color chartCategoricalDark1 = Color(0xFFD6BBFB);
+  static const Color chartCategoricalDark2 = Color(0xFF5FE9D0);
+  static const Color chartCategoricalDark3 = Color(0xFFFDB022);
+  static const Color chartCategoricalDark4 = Color(0xFFBDB4FE);
+  static const Color chartSequentialLight0 = Color(0xFF0D2F73);
+  static const Color chartSequentialLight1 = Color(0xFF123F8C);
+  static const Color chartSequentialLight2 = Color(0xFF175CD3);
+  static const Color chartSequentialLight3 = Color(0xFF2F6FD3);
+  static const Color chartSequentialLight4 = Color(0xFF5B8DEF);
+  static const Color chartSequentialDark0 = Color(0xFF69AFFF);
+  static const Color chartSequentialDark1 = Color(0xFF84CAFF);
+  static const Color chartSequentialDark2 = Color(0xFFA6D9FF);
+  static const Color chartSequentialDark3 = Color(0xFFC5E7FF);
+  static const Color chartSequentialDark4 = Color(0xFFE3F2FF);
+  static const Color chartLightSeries0 = chartCategoricalLight0;
+  static const Color chartDarkSeries0 = chartCategoricalDark0;
+  static const Color chartLightSeries1 = chartCategoricalLight1;
+  static const Color chartDarkSeries1 = chartCategoricalDark1;
+  static const Color chartLightSeries2 = chartCategoricalLight2;
+  static const Color chartDarkSeries2 = chartCategoricalDark2;
+  static const Color chartLightSeries3 = chartCategoricalLight3;
+  static const Color chartDarkSeries3 = chartCategoricalDark3;
+  static const Color chartLightSeries4 = chartCategoricalLight4;
+  static const Color chartDarkSeries4 = chartCategoricalDark4;
 }
 
 abstract final class TdsLightColors {
@@ -52,6 +74,9 @@ abstract final class TdsLightColors {
   static const Color surfaceRaised = Color(0xFFFFFFFF);
   static const Color surfaceSubtle = Color(0xFFF8FAFF);
   static const Color surfaceSunken = Color(0xFFF5F8FE);
+  static const Color metricCanvas = Color(0xFFF8FAFF);
+  static const Color metricSurface = Color(0xFFFFFFFF);
+  static const Color metricBorder = Color(0xFFE4E7EC);
   static const Color primary = Color(0xFF123F8C);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFFEEF3FB);
@@ -68,6 +93,10 @@ abstract final class TdsLightColors {
   static const Color borderStrong = Color(0xFF8EAFE7);
   static const Color controlBorder = Color(0xFF667085);
   static const Color focus = Color(0xFF123F8C);
+  static const Color navigationBackground = Color(0xFFFFFFFF);
+  static const Color navigationIndicator = Color(0xFFEEF3FB);
+  static const Color navigationSelectedForeground = Color(0xFF0D2F73);
+  static const Color navigationUnselectedForeground = Color(0xFF667085);
   static const Color disabledText = Color(0xFF475467);
   static const Color disabledSurface = Color(0xFFEEF3FB);
   static const Color success = Color(0xFF067647);
@@ -88,11 +117,23 @@ abstract final class TdsLightColors {
   static const Color onInfoContainer = Color(0xFF175CD3);
   static const Color tableRowAlternate = Color(0xFFF8FAFF);
   static const Color tableRowSelected = Color(0xFFEEF3FB);
-  static const Color chartSeries1 = Color(0xFF175CD3);
-  static const Color chartSeries2 = Color(0xFF6938EF);
-  static const Color chartSeries3 = Color(0xFFB42318);
-  static const Color chartSeries4 = Color(0xFF067647);
-  static const Color chartSeries5 = Color(0xFFB54708);
+  static const Color chartBackground = Color(0xFFF8FAFF);
+  static const Color chartSingleSeries = TdsPrimitiveColors.chartSingleSeriesLight;
+  static const Color chartCategorical1 = TdsPrimitiveColors.chartCategoricalLight0;
+  static const Color chartSequential1 = TdsPrimitiveColors.chartSequentialLight0;
+  static const Color chartSeries1 = chartCategorical1;
+  static const Color chartCategorical2 = TdsPrimitiveColors.chartCategoricalLight1;
+  static const Color chartSequential2 = TdsPrimitiveColors.chartSequentialLight1;
+  static const Color chartSeries2 = chartCategorical2;
+  static const Color chartCategorical3 = TdsPrimitiveColors.chartCategoricalLight2;
+  static const Color chartSequential3 = TdsPrimitiveColors.chartSequentialLight2;
+  static const Color chartSeries3 = chartCategorical3;
+  static const Color chartCategorical4 = TdsPrimitiveColors.chartCategoricalLight3;
+  static const Color chartSequential4 = TdsPrimitiveColors.chartSequentialLight3;
+  static const Color chartSeries4 = chartCategorical4;
+  static const Color chartCategorical5 = TdsPrimitiveColors.chartCategoricalLight4;
+  static const Color chartSequential5 = TdsPrimitiveColors.chartSequentialLight4;
+  static const Color chartSeries5 = chartCategorical5;
 }
 
 abstract final class TdsDarkColors {
@@ -121,27 +162,46 @@ abstract final class TdsDarkColors {
   static const Color disabledSurface = Color(0xFF344054);
   static const Color success = Color(0xFF6CE9A6);
   static const Color onSuccess = Color(0xFF054F31);
-  static const Color successContainer = Color(0xFF054F31);
+  static const Color successContainer = Color(0xFF17362E);
   static const Color onSuccessContainer = Color(0xFF6CE9A6);
   static const Color warning = Color(0xFFFEC84B);
   static const Color onWarning = Color(0xFF7A2E0E);
-  static const Color warningContainer = Color(0xFF7A2E0E);
+  static const Color warningContainer = Color(0xFF3D3425);
   static const Color onWarningContainer = Color(0xFFFEC84B);
   static const Color error = Color(0xFFFDA29B);
   static const Color onError = Color(0xFF7A271A);
-  static const Color errorContainer = Color(0xFF7A271A);
+  static const Color errorContainer = Color(0xFF3A2B30);
   static const Color onErrorContainer = Color(0xFFFDA29B);
   static const Color info = Color(0xFF84CAFF);
   static const Color onInfo = Color(0xFF1849A9);
-  static const Color infoContainer = Color(0xFF1849A9);
+  static const Color infoContainer = Color(0xFF213344);
   static const Color onInfoContainer = Color(0xFF84CAFF);
   static const Color tableRowAlternate = Color(0xFF1D2939);
   static const Color tableRowSelected = Color(0xFF344054);
-  static const Color chartSeries1 = Color(0xFF84CAFF);
-  static const Color chartSeries2 = Color(0xFFD6BBFB);
-  static const Color chartSeries3 = Color(0xFFFDA29B);
-  static const Color chartSeries4 = Color(0xFF6CE9A6);
-  static const Color chartSeries5 = Color(0xFFFEC84B);
+  static const Color metricCanvas = Color(0xFF101828);
+  static const Color metricSurface = Color(0xFF1D2939);
+  static const Color metricBorder = Color(0xFF344054);
+  static const Color navigationBackground = Color(0xFF101828);
+  static const Color navigationIndicator = Color(0xFF1849A9);
+  static const Color navigationSelectedForeground = Color(0xFFEAF2FF);
+  static const Color navigationUnselectedForeground = Color(0xFFD0D5DD);
+  static const Color chartBackground = Color(0xFF1D2939);
+  static const Color chartSingleSeries = TdsPrimitiveColors.chartSingleSeriesDark;
+  static const Color chartCategorical1 = TdsPrimitiveColors.chartCategoricalDark0;
+  static const Color chartSequential1 = TdsPrimitiveColors.chartSequentialDark0;
+  static const Color chartSeries1 = chartCategorical1;
+  static const Color chartCategorical2 = TdsPrimitiveColors.chartCategoricalDark1;
+  static const Color chartSequential2 = TdsPrimitiveColors.chartSequentialDark1;
+  static const Color chartSeries2 = chartCategorical2;
+  static const Color chartCategorical3 = TdsPrimitiveColors.chartCategoricalDark2;
+  static const Color chartSequential3 = TdsPrimitiveColors.chartSequentialDark2;
+  static const Color chartSeries3 = chartCategorical3;
+  static const Color chartCategorical4 = TdsPrimitiveColors.chartCategoricalDark3;
+  static const Color chartSequential4 = TdsPrimitiveColors.chartSequentialDark3;
+  static const Color chartSeries4 = chartCategorical4;
+  static const Color chartCategorical5 = TdsPrimitiveColors.chartCategoricalDark4;
+  static const Color chartSequential5 = TdsPrimitiveColors.chartSequentialDark4;
+  static const Color chartSeries5 = chartCategorical5;
 }
 
 abstract final class TdsTypography {
@@ -159,6 +219,26 @@ abstract final class TdsTypography {
   static const double roleHeadlineMediumSize = 30.0;
   static const int roleHeadlineMediumWeight = 400;
   static const double roleHeadlineMediumLineHeight = 1.2;
+  static const String roleApplicationPageTitleFamily = 'sans';
+  static const double roleApplicationPageTitleSize = 24.0;
+  static const int roleApplicationPageTitleWeight = 700;
+  static const double roleApplicationPageTitleLineHeight = 1.25;
+  static const String roleApplicationSectionTitleFamily = 'sans';
+  static const double roleApplicationSectionTitleSize = 20.0;
+  static const int roleApplicationSectionTitleWeight = 700;
+  static const double roleApplicationSectionTitleLineHeight = 1.3;
+  static const String roleApplicationCardTitleFamily = 'sans';
+  static const double roleApplicationCardTitleSize = 16.0;
+  static const int roleApplicationCardTitleWeight = 700;
+  static const double roleApplicationCardTitleLineHeight = 1.35;
+  static const String roleMetricValueFamily = 'sans';
+  static const double roleMetricValueSize = 32.0;
+  static const int roleMetricValueWeight = 700;
+  static const double roleMetricValueLineHeight = 1.15;
+  static const String roleMetricLabelFamily = 'sans';
+  static const double roleMetricLabelSize = 14.0;
+  static const int roleMetricLabelWeight = 400;
+  static const double roleMetricLabelLineHeight = 1.4;
   static const String roleTitleLargeFamily = 'sans';
   static const double roleTitleLargeSize = 20.0;
   static const int roleTitleLargeWeight = 700;
@@ -245,7 +325,7 @@ abstract final class TdsLayout {
 }
 
 abstract final class TdsInteraction {
-  static const double targetMinimum = 44.0;
+  static const double targetMinimum = 48.0;
   static const double focusRingWidth = 3.0;
   static const double focusRingOffset = 2.0;
   static const double disabledOpacity = 1.0;
@@ -259,7 +339,7 @@ abstract final class TdsInteraction {
 }
 
 abstract final class TdsComponents {
-  static const double buttonHeight = 44.0;
+  static const double buttonHeight = 48.0;
   static const double buttonPaddingHorizontal = 20.0;
   static const double buttonRadius = 999.0;
   static const double buttonFontSize = 14.0;
@@ -271,6 +351,12 @@ abstract final class TdsComponents {
   static const double cardPadding = 20.0;
   static const double cardRadius = 14.0;
   static const double cardElevation = 1.0;
+  static const double metricPadding = 20.0;
+  static const double metricRadius = 14.0;
+  static const double metricElevation = 0.0;
+  static const double metricGap = 16.0;
+  static const double metricMinWidth = 208.0;
+  static const int metricMaxColumns = 4;
   static const double dialogRadius = 20.0;
   static const double dialogElevation = 4.0;
   static const double tableRowMinimumHeight = 48.0;

@@ -57,16 +57,27 @@ function Get-CssValue([string]$Path, $Value) {
     if ($Path -match '^motion\.duration\.' -or $Path -match '^components\.(toast\.minimumDuration|skeleton\.duration)$') {
         return "$Value" + 'ms'
     }
-    if ($Path -match '^(spacing|shape|layout)\.' -and $Value -is [ValueType] -and $Value -isnot [bool]) {
+    if ($Path -match '^(spacing|shape|layout|interaction)\.' -and $Value -is [ValueType] -and $Value -isnot [bool] -and $Path -notmatch '\.disabledOpacity$') {
         return "$Value" + 'px'
     }
-    if ($Path -match '^components\.' -and $Value -is [ValueType] -and $Value -isnot [bool] -and $Path -notmatch '\.(elevation|fontWeight)$') {
+    if ($Path -match '^components\.' -and $Value -is [ValueType] -and $Value -isnot [bool] -and $Path -notmatch '\.(elevation|[A-Za-z]*[Ff]ontWeight|maxColumns)$') {
         return "$Value" + 'px'
     }
     if ($Path -match '^typography\.role\..*\.(size)$') {
-        return "$Value" + 'px'
+        $rem = [Math]::Round(([double]$Value / 16), 4)
+        return "$rem" + 'rem'
     }
     return [string]$Value
+}
+
+function Add-CssChartThemeVariables($Lines, [string]$ThemeName) {
+    $Lines.Add("    --tds-chart-single-series`: var(--tds-colors-chart-single-series-$ThemeName);")
+    for ($index = 0; $index -lt $tokens.colors.chart.categorical.$ThemeName.Count; $index++) {
+        $series = $index + 1
+        $Lines.Add("    --tds-chart-categorical-$series`: var(--tds-colors-chart-categorical-$ThemeName-$index);")
+        $Lines.Add("    --tds-chart-sequential-$series`: var(--tds-colors-chart-sequential-$ThemeName-$index);")
+        $Lines.Add("    --tds-chart-series$series`: var(--tds-colors-chart-categorical-$ThemeName-$index);")
+    }
 }
 
 function Get-DartValue($Value) {
@@ -91,7 +102,7 @@ function New-DartClass([string]$ClassName, $Entries, [string]$Prefix = '', [swit
         if (-not $name -or $entry.Value -is [System.Array] -or $entry.Value -is [System.Management.Automation.PSCustomObject]) { continue }
         if ($ColorEntries -and [string]$entry.Value -notmatch '^#[0-9A-Fa-f]{6}$') { continue }
         if (-not $ColorEntries -and $entry.Value -isnot [ValueType] -and -not ($IncludeStrings -and $entry.Value -is [string])) { continue }
-        $keepInteger = $entry.Path -match '(^|\.)(weight|fontWeight)$'
+        $keepInteger = $entry.Path -match '(^|\.)([A-Za-z]*[Ww]eight|maxColumns)$'
         $type = if ([string]$entry.Value -match '^#[0-9A-Fa-f]{6}$') { 'Color' } elseif ($entry.Value -is [bool]) { 'bool' } elseif ($DoubleEntries -and -not $keepInteger -and $entry.Value -is [ValueType]) { 'double' } elseif ($entry.Value -is [int] -or $entry.Value -is [long]) { 'int' } else { 'double' }
         if ($IncludeStrings -and $entry.Value -is [string] -and [string]$entry.Value -notmatch '^#[0-9A-Fa-f]{6}$') { $type = 'String' }
         $value = Get-DartValue $entry.Value
@@ -112,6 +123,10 @@ foreach ($section in @('colors', 'typography', 'spacing', 'shape', 'elevation', 
         $cssLines.Add("--tds-$name`: $(Get-CssValue $entry.Path $entry.Value);")
     }
 }
+for ($i = 0; $i -lt $tokens.colors.chart.categorical.light.Count; $i++) {
+    $cssLines.Add("--tds-colors-chart-light-series-$i`: var(--tds-colors-chart-categorical-light-$i);")
+    $cssLines.Add("--tds-colors-chart-dark-series-$i`: var(--tds-colors-chart-categorical-dark-$i);")
+}
 $cssLines.Add('}')
 
 foreach ($themeName in @('light', 'dark')) {
@@ -122,6 +137,17 @@ foreach ($themeName in @('light', 'dark')) {
         $name = ConvertTo-KebabCase $entry.Path.Substring("theme.$themeName.color.".Length)
         $cssLines.Add("  --tds-$name`: $($entry.Value);")
     }
+    $cssLines.Add("  --tds-chart-single-series`: var(--tds-colors-chart-single-series-$themeName);")
+    for ($i = 0; $i -lt $tokens.colors.chart.categorical.$themeName.Count; $i++) {
+        $series = $i + 1
+        $cssLines.Add("  --tds-chart-categorical-$series`: var(--tds-colors-chart-categorical-$themeName-$i);")
+        $cssLines.Add("  --tds-chart-sequential-$series`: var(--tds-colors-chart-sequential-$themeName-$i);")
+        $cssLines.Add("  --tds-chart-series$series`: var(--tds-colors-chart-categorical-$themeName-$i);")
+    }
+    $cssLines.Add("  --tds-chart-semantic-neutral`: var(--tds-text-secondary);")
+    foreach ($semantic in @('success', 'warning', 'error', 'info')) {
+        $cssLines.Add("  --tds-chart-semantic-$semantic`: var(--tds-$semantic);")
+    }
     $cssLines.Add('}')
 }
 $cssLines.Add('')
@@ -131,6 +157,7 @@ foreach ($entry in (Get-LeafEntries $tokens.themes.dark.color 'theme.dark.color'
     $name = ConvertTo-KebabCase $entry.Path.Substring('theme.dark.color.'.Length)
     $cssLines.Add("    --tds-$name`: $($entry.Value);")
 }
+Add-CssChartThemeVariables $cssLines 'dark'
 $cssLines.Add('  }')
 $cssLines.Add('}')
 $cssContent = ($cssLines -join [Environment]::NewLine) + [Environment]::NewLine
@@ -141,12 +168,36 @@ $dartLines.Add("import 'package:flutter/material.dart';")
 $dartLines.Add('')
 $allColorEntries = New-Object System.Collections.Generic.List[object]
 foreach ($entry in (Get-LeafEntries $tokens.colors)) { $allColorEntries.Add($entry) }
-foreach ($line in (New-DartClass 'TdsPrimitiveColors' $allColorEntries -ColorEntries)) { $dartLines.Add([string]$line) }
+$primitiveColorClass = New-Object System.Collections.Generic.List[string]
+foreach ($line in (New-DartClass 'TdsPrimitiveColors' $allColorEntries -ColorEntries)) {
+    $primitiveColorClass.Add([string]$line)
+}
+$primitiveColorClass.RemoveAt($primitiveColorClass.Count - 1)
+for ($i = 0; $i -lt $tokens.colors.chart.categorical.light.Count; $i++) {
+    $primitiveColorClass.Add("  static const Color chartLightSeries$i = chartCategoricalLight$i;")
+    $primitiveColorClass.Add("  static const Color chartDarkSeries$i = chartCategoricalDark$i;")
+}
+$primitiveColorClass.Add('}')
+foreach ($line in $primitiveColorClass) { $dartLines.Add([string]$line) }
 $dartLines.Add('')
 foreach ($themeName in @('light', 'dark')) {
     $entries = Get-LeafEntries $tokens.themes.$themeName.color
     $className = if ($themeName -eq 'light') { 'TdsLightColors' } else { 'TdsDarkColors' }
-    foreach ($line in (New-DartClass $className $entries -ColorEntries)) { $dartLines.Add([string]$line) }
+    $themeColorClass = New-Object System.Collections.Generic.List[string]
+    foreach ($line in (New-DartClass $className $entries -ColorEntries)) {
+        $themeColorClass.Add([string]$line)
+    }
+    $themeColorClass.RemoveAt($themeColorClass.Count - 1)
+    $singleSeriesSource = if ($themeName -eq 'light') { 'Light' } else { 'Dark' }
+    $themeColorClass.Add("  static const Color chartSingleSeries = TdsPrimitiveColors.chartSingleSeries$singleSeriesSource;")
+    for ($i = 0; $i -lt $tokens.colors.chart.categorical.$themeName.Count; $i++) {
+        $series = $i + 1
+        $themeColorClass.Add("  static const Color chartCategorical$series = TdsPrimitiveColors.chartCategorical$($singleSeriesSource)$i;")
+        $themeColorClass.Add("  static const Color chartSequential$series = TdsPrimitiveColors.chartSequential$($singleSeriesSource)$i;")
+        $themeColorClass.Add("  static const Color chartSeries$series = chartCategorical$series;")
+    }
+    $themeColorClass.Add('}')
+    foreach ($line in $themeColorClass) { $dartLines.Add([string]$line) }
     $dartLines.Add('')
 }
 foreach ($line in (New-DartClass 'TdsTypography' (Get-LeafEntries $tokens.typography) -DoubleEntries -IncludeStrings)) { $dartLines.Add([string]$line) }

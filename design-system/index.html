@@ -33,20 +33,20 @@
 
     <main id="main" class="portal-main">
       <section id="top" class="portal-hero">
-        <p class="portal-eyebrow">SHARED PRODUCT FOUNDATION · VERSION 0.1.0</p>
+        <p class="portal-eyebrow">SHARED PRODUCT FOUNDATION · VERSION 0.2.0 CANDIDATE</p>
         <div class="portal-hero-row">
           <div>
             <h1>TDS Design System</h1>
             <p class="portal-lead">A framework-independent source of tokens and reusable interaction patterns for TDS products—without replacing the existing brand identity or client-owned brands.</p>
           </div>
-          <span class="portal-status" data-maturity="alpha">Alpha · review required</span>
+          <span class="portal-status" data-maturity="alpha">Implementation candidate · unreleased</span>
         </div>
         <div class="portal-hero-actions">
           <a class="tds-button" href="#components">Explore components</a>
           <a class="tds-button tds-button--outline" href="tokens.json">View production token source</a>
           <a class="tds-button tds-button--text" href="brand-guidelines.md">Brand guidelines</a>
         </div>
-        <p class="portal-callout" role="note"><strong>Approval boundary:</strong> The preserved blue, ink, border and surface primitives plus existing wordmark/monogram are approved. Semantic mappings, dark colors, status pairs and component scales are proposals shown for review.</p>
+        <p class="portal-callout" role="note"><strong>Release boundary:</strong> The approved TDS brand primitives, wordmark and monogram are preserved. v0.2.0 refinements are implemented for validation only; do not publish or migrate consuming applications until final release approval.</p>
       </section>
 
       <section id="tokens" class="portal-section">
@@ -72,7 +72,7 @@
         </div>
 
         <div class="portal-subsection">
-          <div class="portal-subheading"><h3>Semantic theme preview</h3><span class="portal-status" data-maturity="proposed">Proposed</span></div>
+          <div class="portal-subheading"><h3>Semantic theme preview</h3><span class="portal-status" data-maturity="proposed">v0.2.0 candidate · unreleased</span></div>
           <div class="portal-theme-preview">
             <article class="tds-card portal-preview-card" data-tds-theme="light">
               <span class="portal-theme-chip">Current: light</span><h4>Surface and text</h4>
@@ -81,7 +81,7 @@
             </article>
             <article class="tds-card portal-preview-card" data-tds-theme="dark">
               <span class="portal-theme-chip">Current: dark</span><h4>Dark theme</h4>
-              <p>Dark surfaces are a separate proposed palette, not the corporate footer gradient.</p>
+              <p>The candidate dark surfaces are separate from the corporate footer gradient.</p>
               <button class="tds-button" type="button">Primary action</button>
             </article>
           </div>
@@ -95,7 +95,7 @@
             <p class="portal-body-sample">Functional product interfaces use clear sans-serif body and control typography. Display serif treatment is optional and best kept to marketing, onboarding and brand-led empty states.</p>
             <p class="portal-label-sample">LABEL / EYEBROW · 12PX · BOLD</p>
           </div>
-          <p class="portal-note">Original source stacks: Georgia/Times for display, Arial for UI. Product roles and sizes in the production token source are proposals.</p>
+          <p class="portal-note">Corporate editorial roles retain Georgia/Times styling. Functional app headings and metrics use dedicated sans roles exposed by TdsTextStyles.</p>
         </div>
 
         <div class="portal-subsection portal-asset-row">
@@ -107,7 +107,7 @@
       <section id="components" class="portal-section">
         <div class="portal-section-heading">
           <div><p class="portal-eyebrow">IMPLEMENTED EXAMPLES</p><h2>Component library</h2></div>
-          <div><span class="portal-status" data-maturity="alpha">Implemented · alpha</span><p class="portal-note">The examples below use framework-free HTML/CSS/JS. Product adoption still needs product-owner and accessibility review.</p></div>
+          <div><span class="portal-status" data-maturity="proposed">v0.2.0 candidate · unreleased</span><p class="portal-note">The examples below use framework-free HTML/CSS/JS. Product adoption still needs product-owner and accessibility review.</p></div>
         </div>
 
         <div class="portal-device-controls" role="group" aria-label="Preview width">
@@ -148,13 +148,59 @@
               <label class="tds-choice"><input class="tds-radio" type="radio" name="portal-plan"> Advanced plan</label>
             </article>
 
-            <article class="tds-card portal-demo">
+            <article class="tds-card portal-demo portal-demo-wide">
               <h3>Cards and metrics</h3>
               <a class="tds-card tds-card--interactive portal-nested-card" href="#implementation">
                 <span class="portal-note">Interactive card · keyboard focusable</span>
                 <strong>SurveyPro</strong><span>Open the product integration guidance.</span>
               </a>
-              <div class="tds-metric"><span class="portal-note">Responses this month</span><strong class="tds-metric-value">1,284</strong></div>
+              <div class="tds-metric-grid-frame">
+                <div class="tds-metric-grid">
+                  <div class="tds-metric"><span class="tds-metric-label">Responses this month</span><strong class="tds-metric-value">1,284</strong></div>
+                  <div class="tds-metric"><span class="tds-metric-label">Monthly revenue</span><strong class="tds-metric-value">$18,420.75</strong></div>
+                  <div class="tds-metric"><span class="tds-metric-label">Active learners</span><strong class="tds-metric-value">932</strong></div>
+                  <div class="tds-metric"><span class="tds-metric-label">Completion rate</span><strong class="tds-metric-value">84.6%</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="tds-card portal-demo portal-demo-wide">
+              <h3>Chart color conventions</h3>
+              <figure class="tds-chart">
+                <figcaption><strong>Monthly responses</strong><span class="portal-note">Single series · values and units are shown</span></figcaption>
+                <svg class="tds-chart-plot" viewBox="0 0 360 150" role="img" aria-labelledby="chart-title chart-description">
+                  <title id="chart-title">Monthly responses, in hundreds</title>
+                  <desc id="chart-description">Responses rise from 1.1 hundred in January to 2.4 hundred in April, with a dip to 1.7 hundred in March.</desc>
+                  <path class="tds-chart-gridline" d="M40 20H345 M40 65H345 M40 110H345"></path>
+                  <path class="tds-chart-series--single" d="M55 92 L145 75 L235 84 L325 38"></path>
+                  <circle class="tds-chart-point--single" cx="55" cy="92" r="4"></circle>
+                  <circle class="tds-chart-point--single" cx="145" cy="75" r="4"></circle>
+                  <circle class="tds-chart-point--single" cx="235" cy="84" r="4"></circle>
+                  <circle class="tds-chart-point--single" cx="325" cy="38" r="4"></circle>
+                  <text class="tds-chart-data-label" x="42" y="82">1.1</text>
+                  <text class="tds-chart-data-label" x="132" y="65">1.8</text>
+                  <text class="tds-chart-data-label" x="222" y="74">1.7</text>
+                  <text class="tds-chart-data-label" x="312" y="28">2.4</text>
+                  <text class="tds-chart-axis-label" x="48" y="132">Jan</text>
+                  <text class="tds-chart-axis-label" x="138" y="132">Feb</text>
+                  <text class="tds-chart-axis-label" x="228" y="132">Mar</text>
+                  <text class="tds-chart-axis-label" x="318" y="132">Apr</text>
+                </svg>
+                <span class="portal-note">Unit: hundreds of responses · Single time series uses one consistent brand color.</span>
+              </figure>
+              <div class="portal-chart-palettes">
+                <div><strong>Categorical series</strong><ul class="tds-chart-legend">
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--categorical-1"></span>Alpha</li>
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--categorical-2"></span>Beta</li>
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--categorical-3"></span>Gamma</li>
+                </ul></div>
+                <div><strong>Sequential values · low to high</strong><ul class="tds-chart-legend">
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--sequential-1"></span>Low</li>
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--sequential-3"></span>Mid</li>
+                  <li class="tds-chart-legend-item"><span class="tds-chart-swatch tds-chart-swatch--sequential-5"></span>High</li>
+                </ul></div>
+              </div>
+              <p class="portal-note">Semantic data reuses status roles only when meaning is genuinely positive, warning, error or informational. Neutral series use neutral text; category colors never imply success/failure.</p>
             </article>
 
             <article class="tds-card portal-demo portal-demo-wide">
@@ -284,22 +330,22 @@ try {
             <p class="portal-note">Copy the pinned assets into HTML Service include files. Server authorization and validation remain application responsibilities.</p>
           </article>
         </div>
-        <p class="portal-callout"><strong>Generation:</strong> Run <code>tools/generate-design-tokens.ps1</code> after changing <code>tokens.json</code>; <code>tools/test-design-system.ps1</code> checks source values, contrast pairs and generated-file consistency.</p>
+        <p class="portal-callout"><strong>Generation:</strong> Run <code>tools/generate-design-tokens.ps1</code> after changing <code>tokens.json</code>; <code>tools/test-design-system.ps1</code> checks source values, rendered navigation/status/metric/chart contrast pairs and generated-file consistency.</p>
       </section>
 
       <section id="accessibility" class="portal-section">
         <div class="portal-section-heading">
           <div><p class="portal-eyebrow">REQUIRED BEFORE PRODUCT RELEASE</p><h2>Accessibility and QA</h2></div>
-          <span class="portal-status" data-maturity="proposed">Checks in progress</span>
+          <span class="portal-status" data-maturity="proposed">Candidate checks</span>
         </div>
         <ul class="portal-checklist">
-          <li>Maintain at least 4.5:1 contrast for normal text; token automation checks body text and semantic status-container pairs.</li>
+          <li>Maintain at least 4.5:1 contrast for text and 3:1 for chart marks and essential non-text boundaries; token and Flutter theme tests verify active rendered color pairs.</li>
           <li>Keep a visible keyboard focus indicator, logical tab order, semantic labels, table headers, dialog focus management and announced async status.</li>
           <li>Use text or icon in addition to color for success, warning, error, selected and disabled states.</li>
           <li>Respect reduced motion, browser zoom, text scaling, native keyboard behavior and touch target size.</li>
           <li>Manually test dark/light surfaces, status states, disabled controls, tables, charts and embedded Apps Script UI.</li>
         </ul>
-        <p class="portal-callout"><strong>Automated report:</strong> Token structure, retained brand colors, required light/dark roles, selected WCAG contrast pairs and generated outputs pass the repository PowerShell checks. Focused Flutter tests and a browser interaction smoke test also pass. Automated axe/WCAG scanning and manual screen-reader, keyboard, native-platform and full responsive visual reviews remain required before a stable release.</p>
+        <p class="portal-callout"><strong>Automated report:</strong> This unreleased candidate is subject to token contrast checks and focused Flutter theme/widget tests. Automated axe/WCAG scanning and manual screen-reader, keyboard, native-platform and full responsive visual reviews remain required before release.</p>
         <div class="portal-section-heading portal-history-heading">
           <div><p class="portal-eyebrow">CHANGE CONTROL</p><h2>Version history</h2></div>
           <a class="tds-button tds-button--outline" href="README.md">Developer and approval rules</a>
@@ -307,7 +353,10 @@ try {
         <div class="tds-table-wrap">
           <table class="tds-table"><caption class="portal-visually-hidden">TDS Design System release history</caption>
             <thead><tr><th scope="col">Version</th><th scope="col">Maturity</th><th scope="col">Notes</th></tr></thead>
-            <tbody><tr><td>0.1.0</td><td>Alpha / proposed semantics</td><td>Tokens, generated web/Flutter adapters, components, GAS example and portal. No production app migration.</td></tr></tbody>
+            <tbody>
+              <tr><td>0.2.0</td><td>Implementation candidate · unreleased</td><td>Navigation contrast, typography and metric APIs, responsive layouts, chart conventions and verified accessibility colors. Not approved for product migration.</td></tr>
+              <tr><td>0.1.0</td><td>Alpha</td><td>Initial production tokens, generated adapters, components, GAS example and portal.</td></tr>
+            </tbody>
           </table>
         </div>
       </section>
@@ -323,7 +372,7 @@ try {
     </main>
 
     <footer class="portal-footer">
-      <span>Tawonga Digital Solutions · Design System 0.1.0</span>
+      <span>Tawonga Digital Solutions · Design System 0.2.0 candidate</span>
       <span>Client-owned websites keep their own brand identity.</span>
     </footer>
   </body>

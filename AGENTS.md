@@ -7,6 +7,7 @@
 - Do not replace the corporate wordmark or monogram without approved replacement assets.
 - Preserve each client-owned website's own corporate identity. TDS tokens do not authorize rebranding client work.
 - Treat proposed tokens, dark palette, components and alpha package APIs as unapproved until the design-system approval process records sign-off.
+- The v0.2.0 refinement implementation is authorized for central-repository validation only; it remains unreleased and must not be tagged, published, or migrated into consuming applications without final release approval.
 - Propose token/component additions in `design-system/tokens.json` under `approval.proposed`, explain rationale/accessibility/product scope, run `tools/test-design-system.ps1`, and get design/platform owner approval before moving an entry to `approval.approved`.
 - Generate `design-system/web/tds-tokens.css` and `design-system/flutter/lib/src/tds_tokens.g.dart` with `tools/generate-design-tokens.ps1`; never hand-edit generated outputs.
 - Do not migrate or change existing production applications automatically. Keep public URLs, behavior, access control and production data unchanged unless the product owner explicitly scopes a separate migration.

@@ -51,7 +51,27 @@
     },
     "colors": {
       "type": "object",
-      "required": ["brand", "text", "surface", "border", "status", "chart"]
+      "required": ["brand", "text", "surface", "border", "status", "chart"],
+      "properties": {
+        "chart": {
+          "type": "object",
+          "required": ["singleSeries", "categorical", "sequential"],
+          "properties": {
+            "singleSeries": {
+              "type": "object",
+              "required": ["light", "dark"],
+              "properties": {
+                "light": { "$ref": "#/$defs/hexColor" },
+                "dark": { "$ref": "#/$defs/hexColor" }
+              },
+              "additionalProperties": false
+            },
+            "categorical": { "$ref": "#/$defs/chartPalettes" },
+            "sequential": { "$ref": "#/$defs/chartPalettes" }
+          },
+          "additionalProperties": false
+        }
+      }
     },
     "themes": {
       "type": "object",
@@ -88,6 +108,29 @@
     }
   },
   "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "chartPalettes": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": {
+        "light": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/hexColor" }
+        },
+        "dark": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/hexColor" }
+        }
+      },
+      "additionalProperties": false
+    },
     "theme": {
       "type": "object",
       "required": ["color"],
@@ -109,7 +152,15 @@
             "error",
             "errorContainer",
             "info",
-            "infoContainer"
+            "infoContainer",
+            "navigationBackground",
+            "navigationIndicator",
+            "navigationSelectedForeground",
+            "navigationUnselectedForeground",
+            "metricCanvas",
+            "metricSurface",
+            "metricBorder",
+            "chartBackground"
           ],
           "additionalProperties": {
             "type": "string",

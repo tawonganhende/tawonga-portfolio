@@ -1,6 +1,6 @@
 {
   "name": "@tds/design-system-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Framework-free TDS design tokens and browser components.",
   "license": "UNLICENSED",

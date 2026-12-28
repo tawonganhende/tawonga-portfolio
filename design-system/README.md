@@ -1,10 +1,10 @@
 # TDS Design System
 
-Version **0.1.0**. Brand color primitives and existing wordmark/monogram retention are approved. Semantic mappings, dark appearance, component behavior and scales are implemented as **proposals / alpha** until design-owner review. The portal identifies this maturity and does not change any product page.
+Version **0.2.0 implementation candidate**. The approved brand primitives and existing wordmark/monogram are preserved. Refinements are implemented for validation but remain unreleased; do not migrate production or consuming applications until final release approval.
 
 ## Architecture
 
-- [`tokens.json`](tokens.json) is the framework-independent source. `tokens.schema.json` describes the TDS JSON format. Values are platform-neutral (numbers and names); the generator adds CSS units and Dart types.
+- [`tokens.json`](tokens.json) is the only production token source. `tokens.schema.json` describes its structure. Values are platform-neutral (numbers and names); the generator adds CSS units and Dart types.
 - [`web/tds-tokens.css`](web/tds-tokens.css) and [`flutter/lib/src/tds_tokens.g.dart`](flutter/lib/src/tds_tokens.g.dart) are generated; do not edit them directly.
 - [`web/tds-components.css`](web/tds-components.css) and [`web/tds-components.js`](web/tds-components.js) provide framework-free browser controls and helpers. They have no package or runtime dependencies and can be embedded in HTML Service.
 - [`flutter/`](flutter/) is an internal Flutter package with Material 3 themes and semantic status colors. It uses Flutter SDK APIs only.
@@ -13,6 +13,8 @@ Version **0.1.0**. Brand color primitives and existing wordmark/monogram retenti
 - The prior extraction remains preserved in [`design-tokens.json`](design-tokens.json), alongside the source audit docs. The production proposal is kept separately as [`tokens.json`](tokens.json).
 - [`CONSUMING.md`](CONSUMING.md) gives another TDS repository version-pinned
   integration instructions for Flutter, web and Apps Script.
+- [`v0.2.0-migration.md`](v0.2.0-migration.md) documents candidate changes and
+  their compatibility impact; it is not authorization to migrate an app.
 
 ## Generate and validate
 
@@ -23,7 +25,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\generate-design-
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\test-design-system.ps1
 ```
 
-The test checks approved brand primitives, required light/dark semantic roles, WCAG 2.2 AA normal-text contrast (4.5:1), non-text control/chart contrast (3:1) and that checked-in generated files match the source. It does not replace full schema validation, Flutter compilation, browser/assistive-technology testing or manual visual review.
+The test checks approved brand primitives, required light/dark roles, actual navigation label/icon and metric/status/chart color pair contrast, WCAG 2.2 AA normal-text contrast (4.5:1), non-text contrast (3:1) and generated-file consistency. Focused Flutter tests cover resolved `NavigationBar`/`NavigationRail` colors, typography and responsive metrics. These do not replace browser/assistive-technology testing or device review.
+
+Run Flutter checks from `design-system/flutter` when the SDK is available:
+
+```powershell
+flutter analyze
+flutter test
+```
 
 ## Versioning and approval
 
@@ -43,13 +52,13 @@ Client-owned sites retain their own corporate identities. TDS components are not
 
 | Area | Maturity |
 |---|---|
-| Approved blue/ink/border/surface primitives | Approved by the Phase 2 request |
-| Existing wordmark and T favicon retention | Approved; replacement is blocked pending approved assets |
-| Semantic light/dark aliases and status pairs | Proposed, implemented in preview; needs contrast/product-owner sign-off |
-| Web CSS component set | Implemented alpha; browser/assistive-technology review still required |
-| Vanilla JS helpers and Apps Script Promise bridge | Implemented alpha; use only after app-level authorization/reliability review |
-| Flutter theme package | Implemented alpha; Flutter SDK unavailable in this environment, so compilation is pending |
-| Interactive portal | Implemented; verify in target hosting context |
+| Approved blue/ink/border/surface primitives | Preserved; unchanged |
+| Existing wordmark and T favicon retention | Preserved; replacement remains blocked pending approved assets |
+| Semantic light/dark aliases and status pairs | v0.2.0 candidate; token contrast checks pass, final release approval pending |
+| Web CSS component set | v0.2.0 candidate; browser/assistive-technology review remains required |
+| Vanilla JS helpers and Apps Script Promise bridge | Framework-free and unchanged; app-level authorization/reliability review remains required |
+| Flutter theme package | v0.2.0 candidate; focused package tests/analyze required before release |
+| Interactive portal | v0.2.0 candidate; verify in target hosting context |
 | Existing product migration | Not started and not automatic |
 
 ## Icon recommendation
@@ -67,4 +76,5 @@ See [`component-guidelines.md`](component-guidelines.md), [`brand-guidelines.md`
 
 | Version | Status | Change |
 |---|---|---|
-| 0.1.0 | Alpha / proposed semantic system | Initial production token source, generated adapters, components, Flutter theme, Apps Script example and portal. Original extraction remains unchanged as historical evidence. |
+| 0.2.0 | Implementation candidate · unreleased | Navigation contrast, functional typography roles, responsive metric APIs, chart palettes and programmatic contrast coverage. No product migration or release tag. |
+| 0.1.0 | Alpha | Initial production token source, generated adapters, components, Flutter theme, Apps Script example and portal. Original extraction remains unchanged as historical evidence. |

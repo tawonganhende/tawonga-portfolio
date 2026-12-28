@@ -126,6 +126,122 @@ class TdsStatusColors extends ThemeExtension<TdsStatusColors> {
   }
 }
 
+abstract final class TdsTextStyles {
+  static TextStyle applicationPageTitle(BuildContext context) => _style(
+    context,
+    TdsTypography.roleApplicationPageTitleSize,
+    TdsTypography.roleApplicationPageTitleWeight,
+    TdsTypography.roleApplicationPageTitleLineHeight,
+  );
+
+  static TextStyle applicationSectionTitle(BuildContext context) => _style(
+    context,
+    TdsTypography.roleApplicationSectionTitleSize,
+    TdsTypography.roleApplicationSectionTitleWeight,
+    TdsTypography.roleApplicationSectionTitleLineHeight,
+  );
+
+  static TextStyle applicationCardTitle(BuildContext context) => _style(
+    context,
+    TdsTypography.roleApplicationCardTitleSize,
+    TdsTypography.roleApplicationCardTitleWeight,
+    TdsTypography.roleApplicationCardTitleLineHeight,
+  );
+
+  static TextStyle metricValue(BuildContext context) => _style(
+    context,
+    TdsTypography.roleMetricValueSize,
+    TdsTypography.roleMetricValueWeight,
+    TdsTypography.roleMetricValueLineHeight,
+  );
+
+  static TextStyle metricLabel(BuildContext context) => _style(
+    context,
+    TdsTypography.roleMetricLabelSize,
+    TdsTypography.roleMetricLabelWeight,
+    TdsTypography.roleMetricLabelLineHeight,
+  );
+
+  static TextStyle _style(
+    BuildContext context,
+    double size,
+    int weight,
+    double lineHeight,
+  ) {
+    final fontWeight = switch (weight) {
+      700 => FontWeight.w700,
+      500 => FontWeight.w500,
+      _ => FontWeight.w400,
+    };
+    return TextStyle(
+      color: Theme.of(context).colorScheme.onSurface,
+      fontSize: size,
+      fontWeight: fontWeight,
+      height: lineHeight,
+    );
+  }
+}
+
+enum TdsChartSemanticKind { neutral, success, warning, error, info }
+
+abstract final class TdsChartColors {
+  static Color singleSeries(BuildContext context) =>
+      _isDark(context)
+          ? TdsDarkColors.chartSingleSeries
+          : TdsLightColors.chartSingleSeries;
+
+  static List<Color> categorical(BuildContext context) => _isDark(context)
+      ? const [
+          TdsDarkColors.chartCategorical1,
+          TdsDarkColors.chartCategorical2,
+          TdsDarkColors.chartCategorical3,
+          TdsDarkColors.chartCategorical4,
+          TdsDarkColors.chartCategorical5,
+        ]
+      : const [
+          TdsLightColors.chartCategorical1,
+          TdsLightColors.chartCategorical2,
+          TdsLightColors.chartCategorical3,
+          TdsLightColors.chartCategorical4,
+          TdsLightColors.chartCategorical5,
+        ];
+
+  static List<Color> sequential(BuildContext context) => _isDark(context)
+      ? const [
+          TdsDarkColors.chartSequential1,
+          TdsDarkColors.chartSequential2,
+          TdsDarkColors.chartSequential3,
+          TdsDarkColors.chartSequential4,
+          TdsDarkColors.chartSequential5,
+        ]
+      : const [
+          TdsLightColors.chartSequential1,
+          TdsLightColors.chartSequential2,
+          TdsLightColors.chartSequential3,
+          TdsLightColors.chartSequential4,
+          TdsLightColors.chartSequential5,
+        ];
+
+  static Color semantic(BuildContext context, TdsChartSemanticKind kind) {
+    final scheme = Theme.of(context).colorScheme;
+    final status = Theme.of(context).extension<TdsStatusColors>()!;
+    return switch (kind) {
+      TdsChartSemanticKind.neutral => scheme.onSurfaceVariant,
+      TdsChartSemanticKind.success => status.success,
+      TdsChartSemanticKind.warning => status.warning,
+      TdsChartSemanticKind.error => status.error,
+      TdsChartSemanticKind.info => status.info,
+    };
+  }
+
+  static Color background(BuildContext context) => _isDark(context)
+      ? TdsDarkColors.chartBackground
+      : TdsLightColors.chartBackground;
+
+  static bool _isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+}
+
 abstract final class TdsTheme {
   static ThemeData get light =>
       _createTheme(Brightness.light, _TdsPalette.light);
@@ -175,7 +291,7 @@ abstract final class TdsTheme {
                 : scheme.onPrimary;
           }),
           minimumSize: WidgetStatePropertyAll(
-            Size(0, TdsComponents.buttonHeight),
+            Size(0, TdsInteraction.targetMinimum),
           ),
           padding: WidgetStatePropertyAll(
             EdgeInsets.symmetric(
@@ -197,7 +313,7 @@ abstract final class TdsTheme {
                 : scheme.primary;
           }),
           minimumSize: WidgetStatePropertyAll(
-            Size(0, TdsComponents.buttonHeight),
+            Size(0, TdsInteraction.targetMinimum),
           ),
           side: WidgetStatePropertyAll(BorderSide(color: colors.controlBorder)),
           shape: WidgetStatePropertyAll(
@@ -215,7 +331,7 @@ abstract final class TdsTheme {
                 : scheme.primary;
           }),
           minimumSize: WidgetStatePropertyAll(
-            Size(0, TdsComponents.buttonHeight),
+            Size(0, TdsInteraction.targetMinimum),
           ),
         ),
       ),
@@ -256,14 +372,44 @@ abstract final class TdsTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colors.surface,
-        indicatorColor: colors.primaryContainer,
+        backgroundColor: colors.navigationBackground,
+        indicatorColor: colors.navigationIndicator,
         elevation: TdsElevation.level0,
-        labelTextStyle: WidgetStatePropertyAll(
-          TextStyle(
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          return IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? colors.navigationSelectedForeground
+                : colors.navigationUnselectedForeground,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          return TextStyle(
+            color: states.contains(WidgetState.selected)
+                ? colors.navigationSelectedForeground
+                : colors.navigationUnselectedForeground,
             fontSize: TdsTypography.roleLabelSmallSize,
             fontWeight: _fontWeight(TdsTypography.roleLabelSmallWeight),
-          ),
+          );
+        }),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colors.navigationBackground,
+        indicatorColor: colors.navigationIndicator,
+        selectedIconTheme: IconThemeData(
+          color: colors.navigationSelectedForeground,
+        ),
+        unselectedIconTheme: IconThemeData(
+          color: colors.navigationUnselectedForeground,
+        ),
+        selectedLabelTextStyle: TextStyle(
+          color: colors.navigationSelectedForeground,
+          fontSize: TdsTypography.roleLabelSmallSize,
+          fontWeight: _fontWeight(TdsTypography.roleLabelSmallWeight),
+        ),
+        unselectedLabelTextStyle: TextStyle(
+          color: colors.navigationUnselectedForeground,
+          fontSize: TdsTypography.roleLabelSmallSize,
+          fontWeight: _fontWeight(TdsTypography.roleLabelSmallWeight),
         ),
       ),
       tabBarTheme: TabBarThemeData(
@@ -465,7 +611,9 @@ abstract final class TdsButtonStyles {
             ? colors.disabledText
             : scheme.onSecondary;
       }),
-      minimumSize: WidgetStatePropertyAll(Size(0, TdsComponents.buttonHeight)),
+      minimumSize: WidgetStatePropertyAll(
+        Size(0, TdsInteraction.targetMinimum),
+      ),
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(TdsComponents.buttonRadius),
@@ -490,7 +638,9 @@ abstract final class TdsButtonStyles {
             ? colors.disabledText
             : scheme.onError;
       }),
-      minimumSize: WidgetStatePropertyAll(Size(0, TdsComponents.buttonHeight)),
+      minimumSize: WidgetStatePropertyAll(
+        Size(0, TdsInteraction.targetMinimum),
+      ),
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(TdsComponents.buttonRadius),
@@ -632,6 +782,110 @@ class TdsLoadingButton extends StatelessWidget {
   }
 }
 
+class TdsMetricCard extends StatelessWidget {
+  const TdsMetricCard({
+    required this.label,
+    required this.value,
+    super.key,
+    this.supportingText,
+  });
+
+  final String label;
+  final String value;
+  final String? supportingText;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = Theme.of(context).brightness == Brightness.dark
+        ? _TdsPalette.dark
+        : _TdsPalette.light;
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Container(
+        padding: EdgeInsets.all(TdsComponents.metricPadding),
+        decoration: BoxDecoration(
+          color: palette.metricSurface,
+          border: Border.all(
+            color: palette.metricBorder,
+            width: TdsShape.borderWidthHairline,
+          ),
+          borderRadius: BorderRadius.circular(TdsComponents.metricRadius),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: TdsTextStyles.metricLabel(context)),
+            SizedBox(height: TdsSpacing.space2),
+            Text(
+              value,
+              softWrap: true,
+              style: TdsTextStyles.metricValue(context),
+            ),
+            if (supportingText != null) ...[
+              SizedBox(height: TdsSpacing.space2),
+              Text(supportingText!, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class TdsMetricGrid extends StatelessWidget {
+  const TdsMetricGrid({required this.children, super.key});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (children.isEmpty) return const SizedBox.shrink();
+        final gap = TdsComponents.metricGap;
+        if (!constraints.maxWidth.isFinite) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var index = 0; index < children.length; index++) ...[
+                if (index > 0) SizedBox(height: gap),
+                children[index],
+              ],
+            ],
+          );
+        }
+
+        final scaler = MediaQuery.textScalerOf(context);
+        final valueScale =
+            scaler.scale(TdsTypography.roleMetricValueSize) /
+            TdsTypography.roleMetricValueSize;
+        final minimumCardWidth =
+            TdsComponents.metricMinWidth * (valueScale > 1 ? valueScale : 1);
+        final availableColumns =
+            ((constraints.maxWidth + gap) / (minimumCardWidth + gap))
+                .floor()
+                .clamp(1, TdsComponents.metricMaxColumns)
+                .toInt();
+        final columns = children.length < availableColumns
+            ? children.length
+            : availableColumns;
+        final cardWidth =
+            (constraints.maxWidth - gap * (columns - 1)) / columns;
+
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final child in children)
+              SizedBox(width: cardWidth, child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
 class TdsEmptyState extends StatelessWidget {
   const TdsEmptyState({
     required this.title,
@@ -679,6 +933,13 @@ class _TdsPalette {
     required this.surfaceRaised,
     required this.surfaceSubtle,
     required this.surfaceSunken,
+    required this.metricSurface,
+    required this.metricBorder,
+    required this.chartBackground,
+    required this.navigationBackground,
+    required this.navigationIndicator,
+    required this.navigationSelectedForeground,
+    required this.navigationUnselectedForeground,
     required this.primary,
     required this.onPrimary,
     required this.primaryContainer,
@@ -718,6 +979,13 @@ class _TdsPalette {
   final Color surfaceRaised;
   final Color surfaceSubtle;
   final Color surfaceSunken;
+  final Color metricSurface;
+  final Color metricBorder;
+  final Color chartBackground;
+  final Color navigationBackground;
+  final Color navigationIndicator;
+  final Color navigationSelectedForeground;
+  final Color navigationUnselectedForeground;
   final Color primary;
   final Color onPrimary;
   final Color primaryContainer;
@@ -757,6 +1025,15 @@ class _TdsPalette {
     surfaceRaised: TdsLightColors.surfaceRaised,
     surfaceSubtle: TdsLightColors.surfaceSubtle,
     surfaceSunken: TdsLightColors.surfaceSunken,
+    metricSurface: TdsLightColors.metricSurface,
+    metricBorder: TdsLightColors.metricBorder,
+    chartBackground: TdsLightColors.chartBackground,
+    navigationBackground: TdsLightColors.navigationBackground,
+    navigationIndicator: TdsLightColors.navigationIndicator,
+    navigationSelectedForeground:
+        TdsLightColors.navigationSelectedForeground,
+    navigationUnselectedForeground:
+        TdsLightColors.navigationUnselectedForeground,
     primary: TdsLightColors.primary,
     onPrimary: TdsLightColors.onPrimary,
     primaryContainer: TdsLightColors.primaryContainer,
@@ -797,6 +1074,15 @@ class _TdsPalette {
     surfaceRaised: TdsDarkColors.surfaceRaised,
     surfaceSubtle: TdsDarkColors.surfaceSubtle,
     surfaceSunken: TdsDarkColors.surfaceSunken,
+    metricSurface: TdsDarkColors.metricSurface,
+    metricBorder: TdsDarkColors.metricBorder,
+    chartBackground: TdsDarkColors.chartBackground,
+    navigationBackground: TdsDarkColors.navigationBackground,
+    navigationIndicator: TdsDarkColors.navigationIndicator,
+    navigationSelectedForeground:
+        TdsDarkColors.navigationSelectedForeground,
+    navigationUnselectedForeground:
+        TdsDarkColors.navigationUnselectedForeground,
     primary: TdsDarkColors.primary,
     onPrimary: TdsDarkColors.onPrimary,
     primaryContainer: TdsDarkColors.primaryContainer,
