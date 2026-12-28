@@ -33,20 +33,20 @@
 
     <main id="main" class="portal-main">
       <section id="top" class="portal-hero">
-        <p class="portal-eyebrow">SHARED PRODUCT FOUNDATION · VERSION 0.2.0 CANDIDATE</p>
+        <p class="portal-eyebrow">SHARED PRODUCT FOUNDATION · VERSION 0.2.0</p>
         <div class="portal-hero-row">
           <div>
             <h1>TDS Design System</h1>
             <p class="portal-lead">A framework-independent source of tokens and reusable interaction patterns for TDS products—without replacing the existing brand identity or client-owned brands.</p>
           </div>
-          <span class="portal-status" data-maturity="alpha">Implementation candidate · unreleased</span>
+          <span class="portal-status" data-maturity="approved">Released · v0.2.0</span>
         </div>
         <div class="portal-hero-actions">
           <a class="tds-button" href="#components">Explore components</a>
           <a class="tds-button tds-button--outline" href="tokens.json">View production token source</a>
           <a class="tds-button tds-button--text" href="brand-guidelines.md">Brand guidelines</a>
         </div>
-        <p class="portal-callout" role="note"><strong>Release boundary:</strong> The approved TDS brand primitives, wordmark and monogram are preserved. v0.2.0 refinements are implemented for validation only; do not publish or migrate consuming applications until final release approval.</p>
+        <p class="portal-callout" role="note"><strong>Release scope:</strong> The approved TDS brand primitives, wordmark and monogram are preserved. This release updates the central design system only; consuming-application migrations remain separate.</p>
       </section>
 
       <section id="tokens" class="portal-section">
@@ -72,7 +72,7 @@
         </div>
 
         <div class="portal-subsection">
-          <div class="portal-subheading"><h3>Semantic theme preview</h3><span class="portal-status" data-maturity="proposed">v0.2.0 candidate · unreleased</span></div>
+          <div class="portal-subheading"><h3>Semantic theme preview</h3><span class="portal-status" data-maturity="approved">Released · v0.2.0</span></div>
           <div class="portal-theme-preview">
             <article class="tds-card portal-preview-card" data-tds-theme="light">
               <span class="portal-theme-chip">Current: light</span><h4>Surface and text</h4>
@@ -81,7 +81,7 @@
             </article>
             <article class="tds-card portal-preview-card" data-tds-theme="dark">
               <span class="portal-theme-chip">Current: dark</span><h4>Dark theme</h4>
-              <p>The candidate dark surfaces are separate from the corporate footer gradient.</p>
+              <p>The dark surfaces are separate from the corporate footer gradient.</p>
               <button class="tds-button" type="button">Primary action</button>
             </article>
           </div>
@@ -107,7 +107,7 @@
       <section id="components" class="portal-section">
         <div class="portal-section-heading">
           <div><p class="portal-eyebrow">IMPLEMENTED EXAMPLES</p><h2>Component library</h2></div>
-          <div><span class="portal-status" data-maturity="proposed">v0.2.0 candidate · unreleased</span><p class="portal-note">The examples below use framework-free HTML/CSS/JS. Product adoption still needs product-owner and accessibility review.</p></div>
+          <div><span class="portal-status" data-maturity="approved">Released · v0.2.0</span><p class="portal-note">The examples below use framework-free HTML/CSS/JS. Product adoption still needs product-owner and accessibility review.</p></div>
         </div>
 
         <div class="portal-device-controls" role="group" aria-label="Preview width">
@@ -345,7 +345,7 @@ try {
           <li>Respect reduced motion, browser zoom, text scaling, native keyboard behavior and touch target size.</li>
           <li>Manually test dark/light surfaces, status states, disabled controls, tables, charts and embedded Apps Script UI.</li>
         </ul>
-        <p class="portal-callout"><strong>Automated report:</strong> This unreleased candidate is subject to token contrast checks and focused Flutter theme/widget tests. Automated axe/WCAG scanning and manual screen-reader, keyboard, native-platform and full responsive visual reviews remain required before release.</p>
+        <p class="portal-callout"><strong>Known limitations:</strong> Automated token contrast checks and focused Flutter theme/widget tests pass. Manual screen-reader, keyboard/focus, enlarged-text, Android device, iOS interaction and full responsive reviews remain outstanding before product migrations.</p>
         <div class="portal-section-heading portal-history-heading">
           <div><p class="portal-eyebrow">CHANGE CONTROL</p><h2>Version history</h2></div>
           <a class="tds-button tds-button--outline" href="README.md">Developer and approval rules</a>
@@ -354,7 +354,7 @@ try {
           <table class="tds-table"><caption class="portal-visually-hidden">TDS Design System release history</caption>
             <thead><tr><th scope="col">Version</th><th scope="col">Maturity</th><th scope="col">Notes</th></tr></thead>
             <tbody>
-              <tr><td>0.2.0</td><td>Implementation candidate · unreleased</td><td>Navigation contrast, typography and metric APIs, responsive layouts, chart conventions and verified accessibility colors. Not approved for product migration.</td></tr>
+              <tr><td>0.2.0</td><td>Released</td><td>Navigation contrast, typography and metric APIs, responsive layouts, chart conventions and verified accessibility colors. Product migration remains separate.</td></tr>
               <tr><td>0.1.0</td><td>Alpha</td><td>Initial production tokens, generated adapters, components, GAS example and portal.</td></tr>
             </tbody>
           </table>
@@ -372,7 +372,7 @@ try {
     </main>
 
     <footer class="portal-footer">
-      <span>Tawonga Digital Solutions · Design System 0.2.0 candidate</span>
+      <span>Tawonga Digital Solutions · Design System 0.2.0</span>
       <span>Client-owned websites keep their own brand identity.</span>
     </footer>
   </body>

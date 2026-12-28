@@ -2,7 +2,7 @@
 
 ## Status
 
-The values under **Existing website identity** are extracted from the current TDS site. The shared Material 3 implementation is a **v0.2.0 candidate**: it is implemented in `design-system/flutter/` for validation, but remains unreleased and must not be used to migrate consuming apps until final release approval.
+The values under **Existing website identity** are extracted from the current TDS site. The shared Material 3 implementation is released in v0.2.0. Use the shared package for product integrations; product migration still requires separate owner authorization.
 
 ## Existing website identity to carry forward
 
@@ -17,7 +17,7 @@ Use the shared `design-tokens.json` as the extraction reference. Avoid implement
 
 ## Candidate Material 3 translation
 
-Use Material 3 `ColorScheme` roles rather than sprinkling web HEX values across widgets. The candidate package implements these semantic mappings:
+Use Material 3 `ColorScheme` roles rather than sprinkling web HEX values across widgets. The released package implements these semantic mappings:
 
 | Material role | Light | Dark | Guidance |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Use Material 3 `ColorScheme` roles rather than sprinkling web HEX values across 
 
 The package explicitly configures TDS Material 3 roles rather than relying on generated seed tones. Contrast checks cover the actual semantic pairs.
 
-The candidate defines explicit selected/unselected icon and label colors for both `NavigationBar` and `NavigationRail`. Selected icons are contrasted against the indicator; selected labels and both unselected states are contrasted against the navigation surface. Use the shared theme rather than setting navigation item colors locally.
+The package defines explicit selected/unselected icon and label colors for both `NavigationBar` and `NavigationRail`. Selected icons are contrasted against the indicator; selected labels and both unselected states are contrasted against the navigation surface. Use the shared theme rather than setting navigation item colors locally.
 
 ### Typography roles
 
@@ -61,7 +61,7 @@ Use the public `TdsTextStyles` API for application page, section, card, metric-v
 
 ### Metric dashboards
 
-The v0.2.0 candidate exposes `TdsMetricCard` and `TdsMetricGrid`. Cards use shared 20px padding, 14px radius, subtle border and zero elevation. Values receive the stronger hierarchy; labels and supporting information stay neutral unless the data carries real status meaning.
+The v0.2.0 release exposes `TdsMetricCard` and `TdsMetricGrid`. Cards use shared 20px padding, 14px radius, subtle border and zero elevation. Values receive the stronger hierarchy; labels and supporting information stay neutral unless the data carries real status meaning.
 
 The grid calculates columns from the width actually passed by its parent, uses a 208 logical-pixel minimum card width, 16px gap and four-column maximum, and scales its minimum width using the system text scaler. It wraps long values rather than truncating them. Place it in the `Expanded` content area after any `NavigationRail` and page gutters; avoid product-local grid overrides.
 
@@ -81,7 +81,7 @@ Use `TdsChartColors.singleSeries(context)` for one stable time series, `categori
 
 ## Light/dark mode
 
-There is no current website dark-mode implementation to reproduce. The v0.2.0 candidate provides a separately defined dark `ColorScheme` and semantic roles; it is not derived from the corporate footer gradient. Derive and test surface/text/on-color pairs for contrast; do not simply invert colors or reuse `#091F4B` as every dark surface. Follow system theme by default if the product supports both.
+There is no current website dark-mode implementation to reproduce. The v0.2.0 release provides a separately defined dark `ColorScheme` and semantic roles; it is not derived from the corporate footer gradient. Derive and test surface/text/on-color pairs for contrast; do not simply invert colors or reuse `#091F4B` as every dark surface. Follow system theme by default if the product supports both.
 
 ## Validation checklist for a Flutter implementation
 

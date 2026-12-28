@@ -43,8 +43,9 @@ $requiredBrandColors = @{
 foreach ($name in $requiredBrandColors.Keys) {
     Assert-Equal $tokens.colors.brand.$name $requiredBrandColors[$name] "Brand color $name changed"
 }
-Assert-Equal $tokens.version '0.2.0' 'Implementation candidate token version changed unexpectedly'
-Assert-Equal $tokens.approval.approved.Count 12 'Approval metadata is incomplete'
+Assert-Equal $tokens.version '0.2.0' 'Production token version changed unexpectedly'
+Assert-Equal $tokens.approval.approved.Count 24 'Approved token metadata is incomplete'
+Assert-Equal $tokens.approval.proposed.Count 0 'Released tokens must not remain proposed'
 Assert-Equal $tokens.interaction.targetMinimum 48 'Minimum touch target must remain 48 logical pixels'
 Assert-Equal $tokens.colors.status.success.darkContainer $tokens.themes.dark.color.successContainer 'Dark success container is inconsistent'
 Assert-Equal $tokens.colors.status.warning.darkContainer $tokens.themes.dark.color.warningContainer 'Dark warning container is inconsistent'

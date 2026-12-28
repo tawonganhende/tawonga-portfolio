@@ -1,13 +1,13 @@
 TDS DESIGN SYSTEM - V0.2.0 VISUAL REFINEMENT PROPOSAL
-Status: APPROVED FOR IMPLEMENTATION - V0.2.0 CANDIDATE; RELEASE APPROVAL PENDING
+Status: APPROVED, IMPLEMENTED, AND RELEASED AS V0.2.0
 
 Scope
 -----
 This document proposes refinements to the TDS Design System after visual
 review of v0.1.0 in a separate application on a Samsung Android tablet.
-The refinements were approved for implementation after this proposal was
-written. Central design-system implementation is now underway; no production
-website, consuming application, published release, or tag is authorized.
+The refinements were approved, implemented in the central design-system
+repository, and released as v0.2.0. No production website or consuming
+application was modified.
 
 Preserve the approved TDS brand primitives:
   Primary       #123F8C
@@ -241,6 +241,6 @@ VALIDATION REQUIRED AFTER APPROVAL
 APPROVAL BOUNDARY
 -----------------
 
-Implementation was explicitly authorized. Keep the token values and APIs
-marked as proposed until final release approval. Do not publish or tag v0.2.0,
-modify production websites, or migrate consuming applications.
+Implementation and central release were explicitly authorized. The v0.2.0
+release is published. Product migrations remain separate and require
+product-owner authorization; production websites were not modified.

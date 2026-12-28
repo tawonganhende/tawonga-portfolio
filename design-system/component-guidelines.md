@@ -17,7 +17,7 @@
 
 ### Proposed
 
-**Status: v0.2.0 implementation candidate; unreleased and not approved for product migration.**
+**Status: implemented and released in v0.2.0; consuming-product migration remains separate.**
 
 | Variant | Web | Flutter | State guidance |
 |---|---|---|---|
@@ -45,13 +45,13 @@ Use semantic card variants (standard, emphasized, interactive, data/metric, warn
 
 ### Dashboard metric cards
 
-The v0.2.0 candidate provides web `.tds-metric-grid-frame`, `.tds-metric-grid`, `.tds-metric`, `.tds-metric-label` and `.tds-metric-value` styles, plus Flutter `TdsMetricCard` and `TdsMetricGrid`. The Flutter grid uses its actual parent constraints (so a `NavigationRail` and page gutters reduce available width), a 208 logical-pixel minimum card width, 16px gap and four-column cap. It expands that minimum with the system text scaler, wraps long values and reflows instead of clipping. Web container thresholds use rem units so enlarged root text changes the column breakpoints; place the grid in a width-constrained container.
+The v0.2.0 release provides web `.tds-metric-grid-frame`, `.tds-metric-grid`, `.tds-metric`, `.tds-metric-label` and `.tds-metric-value` styles, plus Flutter `TdsMetricCard` and `TdsMetricGrid`. The Flutter grid uses its actual parent constraints (so a `NavigationRail` and page gutters reduce available width), a 208 logical-pixel minimum card width, 16px gap and four-column cap. It expands that minimum with the system text scaler, wraps long values and reflows instead of clipping. Web container thresholds use rem units so enlarged root text changes the column breakpoints; place the grid in a width-constrained container.
 
 Use primary text color and the dedicated 32px bold metric value role for figures, secondary text for labels, and neutral supporting colors unless a real status meaning is conveyed. Metric cards use a white/dark raised surface, subtle border, 14px radius and no elevation. Use semantic labels and include units for quantities.
 
 ### Functional application typography
 
-The candidate exposes `TdsTextStyles.applicationPageTitle(context)`, `applicationSectionTitle(context)`, `applicationCardTitle(context)`, `metricValue(context)` and `metricLabel(context)`. These styles use the shared roles and active theme foreground while retaining native Flutter font fallback and text scaling. Use serif display roles for corporate editorial content only; use these explicit sans roles for application workflows. Web roles are generated from the same token source and use rem sizing.
+The released package exposes `TdsTextStyles.applicationPageTitle(context)`, `applicationSectionTitle(context)`, `applicationCardTitle(context)`, `metricValue(context)` and `metricLabel(context)`. These styles use the shared roles and active theme foreground while retaining native Flutter font fallback and text scaling. Use serif display roles for corporate editorial content only; use these explicit sans roles for application workflows. Web roles are generated from the same token source and use rem sizing.
 
 ## Form controls
 
@@ -65,7 +65,7 @@ The candidate exposes `TdsTextStyles.applicationPageTitle(context)`, `applicatio
 
 ### Proposed
 
-**Status: native HTML controls/CSS and Material theme defaults are implemented in the v0.2.0 candidate; release approval is pending.** Text, search, select, date, checkbox and radio samples are in the portal. Do not replace native date pickers, keyboard types, selection or autofill with imitations.
+**Status: native HTML controls/CSS and Material theme defaults are implemented and released in v0.2.0.** Text, search, select, date, checkbox and radio samples are in the portal. Do not replace native date pickers, keyboard types, selection or autofill with imitations.
 
 Specify default, hover, focus, invalid, disabled and read-only states. Keep a visible label (not placeholder-only), associate help and error IDs with `aria-describedby`, mark invalid controls, and state how to correct the error. Do not make required/invalid state color-only. `setFieldError` and `clearFieldError` maintain the error relationship in web.
 
@@ -80,7 +80,7 @@ Specify default, hover, focus, invalid, disabled and read-only states. Keep a vi
 
 ### Proposed
 
-**Status: web spinner/skeleton/progress styles and Flutter loading button are implemented in the v0.2.0 candidate; product-specific async orchestration remains application-owned.** Use indeterminate progress only when duration is unknown; show determinate progress when measurable. Announce loading, prevent duplicate submissions, provide a recovery path and respect reduced motion.
+**Status: web spinner/skeleton/progress styles and Flutter loading button are implemented and released in v0.2.0; product-specific async orchestration remains application-owned.** Use indeterminate progress only when duration is unknown; show determinate progress when measurable. Announce loading, prevent duplicate submissions, provide a recovery path and respect reduced motion.
 
 ## Success, warning and error
 
@@ -93,7 +93,7 @@ Specify default, hover, focus, invalid, disabled and read-only states. Keep a vi
 
 ### Proposed
 
-**Status: semantic foreground/container pairs and web/Flutter status presentation are implemented in alpha; semantic colors are proposed pending approval.** Pair each state with a text label/icon and action where needed. Field errors persist until corrected; important operational failures use persistent notices; routine success may use a dismissible, time-limited toast. Do not treat legacy template colors as approved TDS status colors.
+**Status: semantic foreground/container pairs and web/Flutter status presentation are implemented and released in v0.2.0.** Pair each state with a text label/icon and action where needed. Field errors persist until corrected; important operational failures use persistent notices; routine success may use a dismissible, time-limited toast. Do not treat legacy template colors as approved TDS status colors.
 
 ## Charts and quantitative data
 
@@ -108,11 +108,11 @@ The old `chartSeries1..5` public aliases remain generated for compatibility but 
 
 ## Tables, search and pagination
 
-**Status: web examples are implemented in the v0.2.0 candidate.** Use real `<table>`, caption, scoped headers, sortable buttons and an `aria-sort` value. Search announces the matching row count; pagination exposes current page and disables unavailable directions. Use a mobile overflow container rather than hiding essential columns. Preserve sort/filter state when practical and provide an explicit no-results state. Native data grids or Flutter table components should use equivalent accessible semantics.
+**Status: web examples are implemented and released in v0.2.0.** Use real `<table>`, caption, scoped headers, sortable buttons and an `aria-sort` value. Search announces the matching row count; pagination exposes current page and disables unavailable directions. Use a mobile overflow container rather than hiding essential columns. Preserve sort/filter state when practical and provide an explicit no-results state. Native data grids or Flutter table components should use equivalent accessible semantics.
 
 ## Tabs and navigation
 
-**Status: web tabs are implemented in the v0.2.0 candidate; product navigation remains app-owned.** Tabs expose tablist/tab/tabpanel, selected state, keyboard arrow/Home/End movement and panel visibility. Use route/navigation controls for destinations; tabs switch related content within the same context. Mobile and iOS navigation should follow platform conventions rather than copying a desktop web header.
+**Status: web tabs are implemented and released in v0.2.0; product navigation remains app-owned.** Tabs expose tablist/tab/tabpanel, selected state, keyboard arrow/Home/End movement and panel visibility. Use route/navigation controls for destinations; tabs switch related content within the same context. Mobile and iOS navigation should follow platform conventions rather than copying a desktop web header.
 
 ## Dialogs, confirmations and notifications
 
@@ -120,7 +120,7 @@ The old `chartSeries1..5` public aliases remain generated for compatibility but 
 
 ## Empty, error and recovery states
 
-**Status: web examples and Flutter empty/status widgets are implemented in the v0.2.0 candidate.** State what happened in plain language, whether user data changed, and provide a retry/next step when safe. Never present a failed network operation as success, return mock data in product code, or hide server errors. An empty state should distinguish “no records yet” from “no search matches.”
+**Status: web examples and Flutter empty/status widgets are implemented and released in v0.2.0.** State what happened in plain language, whether user data changed, and provide a retry/next step when safe. Never present a failed network operation as success, return mock data in product code, or hide server errors. An empty state should distinguish “no records yet” from “no search matches.”
 
 ## File upload
 
@@ -169,7 +169,6 @@ Use content-driven breakpoints rather than copying them uncritically into every 
 
 ## Remaining governance decisions
 
-- Final design/platform-owner approval of candidate dark semantics, status pairs and component APIs before publishing.
 - Standard icon family and sizing rules.
 - Candidate component adoption and scoped migration plans for each individual product.
 - A clear boundary between current TDS styles and legacy/one-off product skins.

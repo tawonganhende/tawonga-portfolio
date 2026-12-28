@@ -3,7 +3,7 @@
 This repository is the source of truth for TDS product interfaces.
 
 Repository: `https://github.com/tawonganhende/tawonga-portfolio`
-Current documented release: `0.1.0`
+Current documented release: `0.2.0`
 
 Before changing a TDS interface, read:
 
@@ -24,7 +24,7 @@ Before the first stable tagged release exists, record the exact commit SHA used
 by the application. After publishing a release, replace the SHA with the
 corresponding tag.
 
-Release tags use semantic versioning, for example `v0.1.0`. The `0.x` release
+Release tags use semantic versioning, for example `v0.2.0`. The `0.x` release
 line is alpha and may contain breaking changes.
 
 ## Flutter
@@ -36,12 +36,12 @@ dependencies:
   tds_design_system:
     git:
       url: https://github.com/tawonganhende/tawonga-portfolio.git
-      ref: v0.1.0
+      ref: v0.2.0
       path: design-system/flutter
 ```
 
 For a temporary development checkout before a release tag exists, replace
-`ref: v0.1.0` with the exact reviewed commit SHA.
+`ref: v0.2.0` with the exact reviewed commit SHA.
 
 Install and import:
 

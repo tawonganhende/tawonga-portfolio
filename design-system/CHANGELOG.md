@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — implementation candidate, unreleased
+## 0.2.0 — released
 
 ### Added
 
@@ -18,6 +18,10 @@
 - Legacy generated `chartSeries1..5` aliases remain available but now map to categorical chart colors. Use semantic chart colors only for genuinely meaningful status categories.
 - Web typography token sizes are emitted in `rem` so browser root-font enlargement affects text and metric-grid breakpoints.
 
-### Release boundary
+### Release scope
 
-This is an implementation candidate for validation, not a published release. Do not create a release tag, publish packages, or migrate consuming applications until final approval. The approved corporate brand primitives, wordmark, and monogram are unchanged.
+This release covers the central design-system repository only. It does not publish separate packages or migrate consuming applications. The approved corporate brand primitives, wordmark, and monogram are unchanged.
+
+### Known limitations
+
+Manual accessibility and platform validation remains outstanding, including screen-reader and keyboard/focus checks, enlarged system text, Android device review, and iOS interaction/visual testing. Complete these checks before migrating consuming applications.

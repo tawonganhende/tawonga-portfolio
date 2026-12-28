@@ -1,6 +1,6 @@
 # TDS Design System
 
-Version **0.2.0 implementation candidate**. The approved brand primitives and existing wordmark/monogram are preserved. Refinements are implemented for validation but remain unreleased; do not migrate production or consuming applications until final release approval.
+Version **0.2.0**. The approved brand primitives and existing wordmark/monogram are preserved. The central release is available; product migrations remain separate changes requiring product-owner authorization.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ Version **0.2.0 implementation candidate**. The approved brand primitives and ex
 - The prior extraction remains preserved in [`design-tokens.json`](design-tokens.json), alongside the source audit docs. The production proposal is kept separately as [`tokens.json`](tokens.json).
 - [`CONSUMING.md`](CONSUMING.md) gives another TDS repository version-pinned
   integration instructions for Flutter, web and Apps Script.
-- [`v0.2.0-migration.md`](v0.2.0-migration.md) documents candidate changes and
+- [`v0.2.0-migration.md`](v0.2.0-migration.md) documents release changes and
   their compatibility impact; it is not authorization to migrate an app.
 
 ## Generate and validate
@@ -54,11 +54,11 @@ Client-owned sites retain their own corporate identities. TDS components are not
 |---|---|
 | Approved blue/ink/border/surface primitives | Preserved; unchanged |
 | Existing wordmark and T favicon retention | Preserved; replacement remains blocked pending approved assets |
-| Semantic light/dark aliases and status pairs | v0.2.0 candidate; token contrast checks pass, final release approval pending |
-| Web CSS component set | v0.2.0 candidate; browser/assistive-technology review remains required |
+| Semantic light/dark aliases and status pairs | Released in v0.2.0; contrast checks pass |
+| Web CSS component set | Released in v0.2.0; product accessibility review remains required |
 | Vanilla JS helpers and Apps Script Promise bridge | Framework-free and unchanged; app-level authorization/reliability review remains required |
-| Flutter theme package | v0.2.0 candidate; focused package tests/analyze required before release |
-| Interactive portal | v0.2.0 candidate; verify in target hosting context |
+| Flutter theme package | Released in v0.2.0; focused package tests passed |
+| Interactive portal | Released in v0.2.0; verify in target hosting context |
 | Existing product migration | Not started and not automatic |
 
 ## Icon recommendation
@@ -76,5 +76,5 @@ See [`component-guidelines.md`](component-guidelines.md), [`brand-guidelines.md`
 
 | Version | Status | Change |
 |---|---|---|
-| 0.2.0 | Implementation candidate · unreleased | Navigation contrast, functional typography roles, responsive metric APIs, chart palettes and programmatic contrast coverage. No product migration or release tag. |
+| 0.2.0 | Released | Navigation contrast, functional typography roles, responsive metric APIs, chart palettes and programmatic contrast coverage. Product migration remains separate. |
 | 0.1.0 | Alpha | Initial production token source, generated adapters, components, Flutter theme, Apps Script example and portal. Original extraction remains unchanged as historical evidence. |
