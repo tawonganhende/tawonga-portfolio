@@ -38,6 +38,17 @@
 .resume dl { display: grid; grid-template-columns: 12em 1fr; gap: .75em; }
 .resume dt { font-weight: bold; }
 .resume dd { margin: 0; }
+.tech { font-size: .875em; margin-block: .5em; }
+@media screen {
+    .tech span {
+        display: inline-block;
+        margin-block: var(--tds-spacing-1);
+        padding-inline: var(--tds-spacing-2);
+        border-radius: var(--tds-spacing-1);
+        background: var(--tds-primary-container);
+        color: var(--tds-on-primary-container);
+    }
+}
 @media screen and (max-width: 960px) {
     .site-header { position: static; flex-wrap: wrap; gap: 1rem; }
     .main-nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; overflow: visible; }
@@ -68,7 +79,10 @@
     .resume section { padding-top: 10pt; }
     .resume dl { gap: 4pt; margin: 0; }
     .resume article { break-inside: avoid; padding: 6pt 0; }
-    #projects, #projects article:nth-of-type(9) { break-before: page; }
+    .tech { margin: 2pt 0; font-size: 9pt; }
+    .tech span:not(:last-child)::after { content: ","; }
+    #projects, #projects article:nth-of-type(8) { break-before: page; }
+    #projects article { padding: 4pt 0; }
     #projects { font-size: 10pt; padding: 0; }
     #projects strong { float: right; margin-left: 1em; }
     #projects a { font-size: 9pt; }
