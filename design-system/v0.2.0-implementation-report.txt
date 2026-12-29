@@ -1,0 +1,87 @@
+TDS DESIGN SYSTEM v0.2.0 IMPLEMENTATION REPORT
+Status: unreleased implementation candidate
+
+SUMMARY
+-------
+Implemented the approved v0.2.0 visual refinements in the central TDS design
+system. The existing approved brand colors, corporate wordmark, and monogram
+were preserved. The historical design extraction remains separate from the
+production token source.
+
+IMPLEMENTED
+-----------
+- Updated the canonical platform-independent token source and schema. Kept it
+  as the single production source of truth.
+- Added separate light/dark chart palettes for single-series, categorical,
+  sequential, and semantic chart use. Kept legacy chart-series aliases for
+  compatibility; these aliases now resolve to categorical colors.
+- Added explicit selected and unselected navigation colors for Flutter
+  NavigationBar and NavigationRail.
+- Added public Flutter typography roles through TdsTextStyles.
+- Added reusable Flutter TdsMetricCard and TdsMetricGrid components. Grid
+  sizing responds to available width, page gutters, navigation rail width,
+  system text scaling, and long values.
+- Added matching web metric-card/grid styles and chart examples. Google Apps
+  Script can use the shared framework-free web assets without new dependencies.
+- Increased the button minimum height and interaction target to 48 logical
+  pixels. Reduced saturation in dark notification containers.
+- Updated the interactive design-system portal, guidance, governance rules,
+  changelog, migration guide, and the earlier proposal's approval status.
+- Regenerated the CSS and Dart adapters from the token source.
+
+VALIDATION
+----------
+- Focused Flutter tests: 12 passed.
+- VS Code analyzer: no diagnostics in the changed Flutter source, generated
+  token file, or focused test file.
+- Token contrast and generated-file consistency script: passed.
+- JSON parsing and git whitespace checks: passed.
+- Browser smoke check: the portal loaded, the desktop metric preview displayed
+  four columns, and light/dark and mobile preview controls worked.
+
+Measured contrast examples:
+- Selected navigation icon against its indicator: 11.28:1 light, 7.27:1 dark.
+- Selected navigation label against navigation background: 12.57:1 light,
+  15.76:1 dark.
+- Unselected navigation label against navigation background: 4.97:1 light,
+  12.04:1 dark.
+- Dark status foreground/container pairs: success 8.63:1, warning 7.91:1,
+  error 6.90:1, info 7.32:1.
+- Lowest tested light chart mark contrast: 3.09:1 (sequential palette).
+- Lowest tested dark chart mark contrast: 6.42:1 (sequential palette).
+
+COMPATIBILITY AND LIMITATIONS
+-----------------------------
+- Button height/interaction minimum is now 48 logical pixels.
+- CSS typography token sizes use rem units to better support browser text
+  enlargement.
+- Dark notification container colors have changed.
+- Existing chartSeries1..5 names remain, but their values are now categorical
+  colors. Products relying on the old mix of status colors should select a
+  palette based on actual data meaning.
+- New Flutter APIs are additive. No migration from Flutter Material was made:
+  the consuming app's exact deprecation diagnostic and Flutter SDK version
+  were not provided.
+- Physical-device checks remain outstanding: Samsung/Android and iOS visual
+  review, enlarged text, screen readers, keyboard/focus, native font fallback,
+  safe areas/system gesture insets, orientation, and full accessibility review.
+- Automated axe/WCAG scanning was not run.
+
+COMMIT AND SHOWCASE TESTING
+--------------------------
+Local implementation commit:
+1f76ad7205c6a996a64f80d339d68455877e56ba
+
+No release tag was created and the commit was not pushed. To test it from the
+Flutter showcase, first push this commit to GitHub without tagging a release,
+then temporarily pin the showcase dependency:
+
+  tds_design_system:
+    git:
+      url: https://github.com/tawonganhende/tawonga-portfolio.git
+      ref: 1f76ad7205c6a996a64f80d339d68455877e56ba
+      path: design-system/flutter
+
+Run flutter pub get, flutter analyze, and flutter test in the showcase. This
+is validation only; do not treat it as approval to migrate the application.
+No production website, client site, or consuming application was modified.
